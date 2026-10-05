@@ -1,8 +1,48 @@
 {
+  "acondicionador": {
+    "plu": "00560519",
+    "nombre": "Acondicionador DOVE Reconstrucción Completa 400 Ml",
+    "pesable": false,
+    "revisar": true
+  },
+  "azucar": {
+    "plu": "00614276",
+    "nombre": "Azúcar La Campechana 1kg",
+    "pesable": false,
+    "revisar": true
+  },
   "banana": {
     "plu": "00000446",
     "nombre": "Banana Cavendish X Kg",
     "pesable": true,
+    "revisar": true
+  },
+  "bolsa": {
+    "plu": "00574535",
+    "nombre": "Bolsa Residuo Mediana 50x70 Glow 20u",
+    "pesable": false,
+    "revisar": true
+  },
+  "coca": {
+    "plu": "00470499",
+    "nombre": "Gaseosa Coca-Cola Sabor Original 220 Ml",
+    "pesable": false
+  },
+  "huevos": {
+    "plu": "00624362",
+    "nombre": "Huevo blanco grande maple CYCLAMEN 30u",
+    "pesable": false,
+    "revisar": true
+  },
+  "jugo de naranja": {
+    "plu": "00541132",
+    "nombre": "Jugo Cepita del Valle Naranja Tentación 995 Ml",
+    "pesable": false
+  },
+  "lavandina en gel": {
+    "plu": "00522574",
+    "nombre": "Lavandina En Gel Ayudín Original 700 Ml",
+    "pesable": false,
     "revisar": true
   },
   "leche": {
@@ -10,6 +50,30 @@
     "nombre": "Leche Larga Vida Parcialmente Descremada Liviana 1% La Serenisima 1l",
     "pesable": false,
     "cantidad": 2,
+    "revisar": true
+  },
+  "mayonesa": {
+    "plu": "00075721",
+    "nombre": "Mayonesa NATURA Pouch 475 Gr",
+    "pesable": false,
+    "revisar": true
+  },
+  "pan": {
+    "plu": "00594800",
+    "nombre": "Pan Blanco Artesano con Masa Madre 500g",
+    "pesable": false,
+    "revisar": true
+  },
+  "salsa rancha": {
+    "plu": "00535798",
+    "nombre": "Salsa Ranch Con Semillas Dos Anclas 340 Grm",
+    "pesable": false,
+    "revisar": true
+  },
+  "santa julia": {
+    "plu": "00501351",
+    "nombre": "Vino Chenin Dulce Natural SANTA JULIA 269ml",
+    "pesable": false,
     "revisar": true
   },
   "yerba playadito": {
