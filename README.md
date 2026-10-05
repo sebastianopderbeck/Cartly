@@ -1,4 +1,4 @@
-# coto-auto
+# coto-cart-shortcut
 
 Todos los lunes a la mañana lee tu lista **Compras** de Recordatorios, carga esos productos en el carrito de Coto Digital y te deja Chrome abierto en el carrito. El pago lo hacés vos.
 
@@ -12,7 +12,7 @@ Todos los lunes a la mañana lee tu lista **Compras** de Recordatorios, carga es
 ## Instalación (una sola vez)
 
 ```sh
-cd ~/WebstormProjects/coto-cart-shortcut
+cd ~/WebstormProjects/sopderbeck/coto-cart-shortcut
 npm install
 npm run login      # abre el Chrome de compras: iniciá sesión en Coto ahí
 npm run sugerir    # lee tu lista real y completa productos.json SIN tocar el carrito
@@ -56,7 +56,7 @@ sudo pmset repeat wakeorpoweron M 07:55:00
 3. Agregá **Ejecutar script de shell**: shell `zsh`, entrada `Recordatorios`, pasar entrada `a stdin`, y como script:
 
    ```sh
-   ~/WebstormProjects/coto-cart-shortcut/scripts/correr.sh
+   ~/WebstormProjects/sopderbeck/coto-cart-shortcut/scripts/correr.sh
    ```
 
 Si preferís que el script lea Recordatorios solo, alcanza con el paso 3 sin entrada. La primera vez macOS te pide permiso para acceder a Recordatorios.
@@ -79,7 +79,7 @@ En `config.js`: nombre de la lista de Recordatorios, sucursal de Coto (`090`), p
 ## A tener en cuenta
 
 - Usa la API interna de Coto Digital, que no es pública: si Coto cambia el sitio, puede dejar de andar.
-- El Chrome de compras usa un perfil aparte (`~/Library/Application Support/coto-auto/chrome`) con un puerto de depuración local (9333) mientras está abierto. No guardes ahí otras cuentas.
+- El Chrome de compras usa un perfil aparte (`~/Library/Application Support/coto-cart-shortcut/chrome`) con un puerto de depuración local (9333) mientras está abierto. No guardes ahí otras cuentas.
 - Si la sesión de Coto se venció, te llega una notificación y el script espera 5 minutos a que te loguees en esa ventana.
 - Nunca confirma la compra: el último click es tuyo.
 
