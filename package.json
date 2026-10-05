@@ -1,0 +1,20 @@
+{
+  "name": "coto-auto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Llena el carrito de Coto Digital con la lista de Recordatorios",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "login": "node src/login.js",
+    "sugerir": "node src/index.js --simular",
+    "probar": "node src/index.js --archivo ejemplos/lista.txt --simular",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright-core": "^1.63.0"
+  }
+}

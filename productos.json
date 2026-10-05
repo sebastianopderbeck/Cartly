@@ -1,0 +1,21 @@
+{
+  "banana": {
+    "plu": "00000446",
+    "nombre": "Banana Cavendish X Kg",
+    "pesable": true,
+    "revisar": true
+  },
+  "leche": {
+    "plu": "00251876",
+    "nombre": "Leche Larga Vida Parcialmente Descremada Liviana 1% La Serenisima 1l",
+    "pesable": false,
+    "cantidad": 2,
+    "revisar": true
+  },
+  "yerba playadito": {
+    "plu": "00502007",
+    "nombre": "Yerba Mate Suave PLAYADITO 500 Gr",
+    "pesable": false,
+    "revisar": true
+  }
+}
