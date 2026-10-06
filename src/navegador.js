@@ -26,11 +26,15 @@ export const abrirChrome = async ({ app, perfil, puerto }, url) => {
   }
 };
 
-export const conectar = async ({ puerto }, url) => {
-  const browser = await chromium.connectOverCDP(urlDepuracion(puerto));
+export const conectarNavegador = ({ puerto }) => chromium.connectOverCDP(urlDepuracion(puerto));
+
+export const paginaDeCoto = async (browser, url, { alFrente = true, navegar = true } = {}) => {
   const [contexto] = browser.contexts();
-  const page = contexto.pages().find((pagina) => pagina.url().includes("coto.com.ar")) ?? (await contexto.newPage());
-  await page.bringToFront();
-  await page.goto(url, { waitUntil: "domcontentloaded" });
+  const existente = contexto.pages().find((pagina) => pagina.url().includes("coto.com.ar"));
+  const page = existente ?? (await contexto.newPage());
+  if (alFrente) await page.bringToFront();
+  if (navegar || !existente) await page.goto(url, { waitUntil: "domcontentloaded" });
   return page;
 };
+
+export const conectar = async (chrome, url) => paginaDeCoto(await conectarNavegador(chrome), url);

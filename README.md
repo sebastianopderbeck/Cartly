@@ -18,9 +18,23 @@ npm run login      # abre el Chrome de compras: iniciá sesión en Coto ahí
 npm run sugerir    # lee tu lista real y completa productos.json SIN tocar el carrito
 ```
 
-Después de `npm run sugerir`, abrí `productos.json` y revisá los productos con `"revisar": true`. Si alguno no es el que comprás, cambiá el `plu` (es el número de la URL o de la foto del producto en Coto, con ceros adelante hasta 8 dígitos) y borrá `"revisar"`.
+Después de `npm run sugerir`, abrí el panel (`npm run panel`) y revisá los productos marcados REVISAR. También podés editar `productos.json` a mano: si alguno no es el que comprás, cambiá el `plu` (es el número de la URL o de la foto del producto en Coto, con ceros adelante hasta 8 dígitos) y borrá `"revisar"`.
 
 Para probarlo de punta a punta: `npm start` llena el carrito con tu lista actual.
+
+## Panel
+
+```sh
+npm run panel
+```
+
+Abre en el navegador un panel que solo escucha en tu Mac (`127.0.0.1`) con tres pestañas:
+
+- **Productos**: los que dicen REVISAR primero. Con `✓` los das por buenos. Con **Editar** cambiás el producto, buscándolo en Coto o pegando el link o el PLU, la cantidad por defecto, si es pesable o si se ignora.
+- **Ajustes**: lista de Recordatorios, sucursal, Chrome y tiempos. Se guardan en `ajustes.json` y se aplican en la próxima corrida.
+- **Corridas**: Sugerir, Llenar carrito e Iniciar sesión, con el log en vivo y el último reporte. Desde el reporte, **Revisar** te lleva al producto.
+
+Para buscar en Coto usa el Chrome de compras: si está cerrado, lo abre. Nunca navega tu pestaña de Coto (por ejemplo la del carrito): si esa pestaña no le sirve para buscar, abre una pestaña propia y la reutiliza. Mientras corre Sugerir o Llenar carrito no se pueden editar productos.
 
 ## productos.json
 
@@ -69,12 +83,14 @@ Si preferís que el script lea Recordatorios solo, alcanza con el paso 3 sin ent
 | `npm run sugerir` | Lee Recordatorios y completa `productos.json`, sin tocar el carrito |
 | `npm run probar` | Igual que sugerir, pero con `ejemplos/lista.txt` |
 | `npm run login` | Abre el Chrome de compras para iniciar sesión |
-| `npm test` | Tests de las partes que no dependen del navegador |
+| `npm run panel` | Abre el panel de configuración en el navegador |
+| `npm run tipos` | Revisa los tipos del front del panel |
+| `npm test` | Tests de lo que no depende del navegador (Node y front del panel) |
 | `node src/index.js --archivo lista.txt` | Usa una lista desde un archivo |
 
 ## Configuración
 
-En `config.js`: nombre de la lista de Recordatorios, sucursal de Coto (`090`), puerto de Chrome y cuánto espera a que te loguees si la sesión se venció.
+En `ajustes.json`, o desde la pestaña Ajustes del panel: nombre de la lista de Recordatorios, sucursal de Coto (`090`), app y puerto de Chrome, cuánto espera a que te loguees si la sesión se venció, la pausa entre productos y si guarda los productos nuevos. Si falta el archivo se usan esos valores por defecto.
 
 ## A tener en cuenta
 
@@ -86,14 +102,19 @@ En `config.js`: nombre de la lista de Recordatorios, sucursal de Coto (`090`), p
 ## Estructura
 
 ```
-config.js            configuración
+ajustes.json         ajustes editables (lista, sucursal, Chrome, tiempos)
+config.js            arma la configuración a partir de ajustes.json
 productos.json       lista -> producto de Coto
 scripts/correr.sh    entrada para Atajos
 src/index.js         orquestación
+src/ajustes.js       valores por defecto, validación y lectura de ajustes.json
+src/constantes.js    rutas de archivos, URLs y perfil de Chrome
 src/lista.js         parseo de la lista y cantidades
 src/productos.js     mapeo, elección de resultados y cantidades
 src/coto.js          API de Coto (corre dentro de la página)
 src/navegador.js     abre Chrome y se conecta por CDP
 src/recordatorios.js Recordatorios, stdin y notificaciones
 src/reporte.js       resumen de cada corrida
+panel/api/           API del panel (montada en Vite)
+panel/src/           front del panel (React + TypeScript)
 ```

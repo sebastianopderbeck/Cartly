@@ -2,8 +2,6 @@
 // así usa tu sesión (cookies) sin manejar el login desde Node.
 // Por eso instalarApiCoto no puede usar nada que esté fuera de su propio cuerpo.
 export const instalarApiCoto = () => {
-  if (window.__cotoAuto) return;
-
   const ATG = "/rest/model/atg/actors";
   const BFF = "https://api.coto.com.ar/api/v1/ms-digital-sitio-bff-web/api/v1";
 
@@ -48,6 +46,22 @@ export const instalarApiCoto = () => {
         precio: data.price?.find((precio) => precio.store === sucursal)?.listPrice ?? null,
         pesable: data.product_weighable === 1,
       }));
+    },
+
+    detalle: async ({ plu }) => {
+      const respuesta = await fetch(`/sitios/cdigi/productos/x/_/R-${plu}-${plu}-200?format=json`, {
+        headers: { Accept: "application/json" },
+      }).then((r) => r.json());
+      const atributos = respuesta.contents?.[0]?.Main?.find((parte) => parte["@type"] === "Product_Detail")?.record
+        ?.attributes;
+      if (!atributos) return null;
+      const precio = Number(atributos["sku.activePrice"]?.[0]);
+      return {
+        plu,
+        nombre: atributos["product.displayName"]?.[0] ?? null,
+        precio: Number.isFinite(precio) ? precio : null,
+        pesable: atributos["product.unidades.esPesable"]?.[0] === "1",
+      };
     },
 
     // Fija la cantidad final del producto en el carrito (0 lo saca)

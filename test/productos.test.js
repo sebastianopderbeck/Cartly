@@ -1,6 +1,17 @@
 import assert from "node:assert/strict";
+import { mkdtemp, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import { test } from "node:test";
-import { agregarNuevos, agruparPorPlu, ajustarCantidad, conProductoNuevo, elegirResultado, resolverItem } from "../src/productos.js";
+import {
+  agregarNuevos,
+  agruparPorPlu,
+  ajustarCantidad,
+  cargarProductos,
+  conProductoNuevo,
+  elegirResultado,
+  resolverItem,
+} from "../src/productos.js";
 import { parsearLinea } from "../src/lista.js";
 
 const productos = {
@@ -57,4 +68,12 @@ test("agrega los nuevos sin pisar lo que ya había", () => {
   assert.equal(resultado.pan.plu, "9");
   assert.equal(resultado.leche.plu, "00251876");
   assert.equal(productos.pan, undefined);
+});
+
+test("un productos.json roto da un error que nombra el archivo", async () => {
+  const carpeta = await mkdtemp(path.join(os.tmpdir(), "coto-productos-"));
+  const archivo = path.join(carpeta, "productos.json");
+  await writeFile(archivo, "{ leche: ");
+  await assert.rejects(cargarProductos(archivo), /productos\.json no es un JSON válido/);
+  assert.deepEqual(await cargarProductos(path.join(carpeta, "no-existe.json")), {});
 });

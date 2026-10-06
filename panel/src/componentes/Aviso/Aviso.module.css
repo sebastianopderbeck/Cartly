@@ -1,0 +1,25 @@
+.contenedor {
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1px solid currentColor;
+  border-radius: var(--radio);
+}
+
+.ok {
+  background: var(--color-ok-fondo);
+  color: var(--color-ok);
+}
+
+.aviso {
+  background: var(--color-aviso-fondo);
+  color: var(--color-aviso);
+}
+
+.error {
+  background: var(--color-error-fondo);
+  color: var(--color-error);
+}
+
+.neutro {
+  background: var(--color-neutro-fondo);
+  color: var(--color-texto-suave);
+}

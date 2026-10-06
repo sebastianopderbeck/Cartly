@@ -1,0 +1,10 @@
+{
+  "listaRecordatorios": "Compras",
+  "sucursal": "090",
+  "appChrome": "Google Chrome",
+  "puertoChrome": 9333,
+  "esperaLoginMinutos": 5,
+  "guardarNuevos": true,
+  "pausaEntreProductosMs": 300,
+  "claveBusqueda": null
+}

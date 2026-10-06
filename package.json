@@ -9,12 +9,29 @@
     "login": "node src/login.js",
     "sugerir": "node src/index.js --simular",
     "probar": "node src/index.js --archivo ejemplos/lista.txt --simular",
-    "test": "node --test"
+    "panel": "vite --open",
+    "tipos": "tsc -p panel",
+    "test": "node --test && vitest run"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
     "playwright-core": "^1.63.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.7",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "clsx": "^2.1.1",
+    "jsdom": "^28.1.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.3",
+    "vitest": "^4.1.11"
   }
 }
