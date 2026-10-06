@@ -13,3 +13,8 @@ test("arma el resumen y el total del carrito", () => {
   assert.equal(reporte.total, 7830);
   assert.match(reporte.texto, /NO ENCONTRADO\s+Cosa rara/);
 });
+
+test("guarda si fue una simulación", () => {
+  assert.equal(armarReporte([], [], { simulado: true }).simulado, true);
+  assert.equal(armarReporte([]).simulado, false);
+});

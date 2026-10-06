@@ -41,5 +41,5 @@ export const armarReporte = (resultados, carrito = [], { simulado = false } = {}
   ]
     .join("\n")
     .trimEnd();
-  return { resumen, texto, total, resultados, carrito };
+  return { resumen, texto, total, simulado, resultados, carrito };
 };

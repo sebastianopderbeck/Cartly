@@ -1,0 +1,32 @@
+.formulario {
+  display: grid;
+  gap: var(--espacio-6);
+  max-width: 640px;
+}
+
+.grupo {
+  display: grid;
+  gap: var(--espacio-4);
+  margin: 0;
+  padding: var(--espacio-4) var(--espacio-6) var(--espacio-6);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+}
+
+.titulo {
+  padding: 0 var(--espacio-2);
+  font-weight: 700;
+}
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+}
+
+.mensaje {
+  color: var(--color-texto-suave);
+}

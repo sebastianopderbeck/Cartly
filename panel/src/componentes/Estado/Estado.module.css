@@ -1,0 +1,29 @@
+.estado {
+  display: inline-block;
+  padding: 2px var(--espacio-2);
+  border-radius: 999px;
+  font-size: var(--texto-chico);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ok {
+  background: var(--color-ok-fondo);
+  color: var(--color-ok);
+}
+
+.aviso {
+  background: var(--color-aviso-fondo);
+  color: var(--color-aviso);
+}
+
+.error {
+  background: var(--color-error-fondo);
+  color: var(--color-error);
+}
+
+.neutro {
+  background: var(--color-neutro-fondo);
+  color: var(--color-texto-suave);
+}

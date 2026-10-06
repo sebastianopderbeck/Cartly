@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light dark;
+  --color-fondo: #f6f5f2;
+  --color-superficie: #ffffff;
+  --color-borde: #dedcd6;
+  --color-texto: #1f1e1c;
+  --color-texto-suave: #6a675f;
+  --color-acento: #b4232c;
+  --color-acento-fuerte: #921c23;
+  --color-acento-texto: #ffffff;
+  --color-foco: #2f6fdb;
+  --color-ok: #1e6b3a;
+  --color-ok-fondo: #e3f2e8;
+  --color-aviso: #85570a;
+  --color-aviso-fondo: #fdf1d8;
+  --color-error: #a8261d;
+  --color-error-fondo: #fbe6e3;
+  --color-neutro-fondo: #ecebe7;
+  --color-velo: rgb(20 20 18 / 0.25);
+  --sombra-suave: 0 1px 2px rgb(0 0 0 / 0.08);
+  --sombra-panel: -8px 0 24px rgb(0 0 0 / 0.12);
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-6: 24px;
+  --espacio-8: 32px;
+  --radio: 8px;
+  --radio-grande: 12px;
+  --fuente: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fuente-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --texto-chico: 0.8125rem;
+  --texto-base: 0.9375rem;
+  --texto-titulo: 1.25rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fondo: #161614;
+    --color-superficie: #201f1d;
+    --color-borde: #3a3834;
+    --color-texto: #f0eee9;
+    --color-texto-suave: #a9a59c;
+    --color-acento: #e0505a;
+    --color-acento-fuerte: #ec6a73;
+    --color-acento-texto: #1a0a0b;
+    --color-foco: #7aa7ff;
+    --color-ok: #8fd6a7;
+    --color-ok-fondo: #183324;
+    --color-aviso: #f2c46d;
+    --color-aviso-fondo: #3a2c10;
+    --color-error: #f39a91;
+    --color-error-fondo: #3d1a17;
+    --color-neutro-fondo: #2c2b28;
+    --color-velo: rgb(0 0 0 / 0.45);
+    --sombra-suave: 0 1px 2px rgb(0 0 0 / 0.4);
+    --sombra-panel: -8px 0 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente);
+  font-size: var(--texto-base);
+  line-height: 1.45;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  color: var(--color-acento);
+}
+
+code {
+  font-family: var(--fuente-mono);
+}

@@ -1,0 +1,119 @@
+.productos {
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+.productos h2 {
+  margin: 0;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.buscador {
+  flex: 1 1 240px;
+}
+
+.buscador input {
+  width: 100%;
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+.buscador input:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 1px;
+}
+
+.filtros {
+  display: flex;
+  gap: var(--espacio-1);
+  padding: var(--espacio-1);
+  border-radius: var(--radio-grande);
+  background: var(--color-neutro-fondo);
+}
+
+.filtro {
+  display: inline-flex;
+  gap: var(--espacio-2);
+  padding: var(--espacio-1) var(--espacio-3);
+  border: 0;
+  border-radius: var(--radio);
+  background: transparent;
+  color: var(--color-texto-suave);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filtro:focus-visible {
+  outline: 2px solid var(--color-foco);
+}
+
+.filtroActivo {
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-suave);
+  color: var(--color-texto);
+}
+
+.cantidad {
+  color: var(--color-texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.tablaContenedor {
+  overflow-x: auto;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla :is(th, td) {
+  padding: var(--espacio-2) var(--espacio-3);
+  border-bottom: 1px solid var(--color-borde);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabla thead th {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+  font-weight: 600;
+}
+
+.tabla tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.clave {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.plu {
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-chico);
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espacio-1);
+  white-space: nowrap;
+}
+
+.mensaje {
+  color: var(--color-texto-suave);
+}

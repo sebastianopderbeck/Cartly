@@ -1,6 +1,7 @@
 // Mapeo entre lo que escribís en la lista y el producto de Coto (productos.json).
-import { readFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import { normalizar } from "./lista.js";
+import { leerJson } from "./util.js";
 
 // Coto vende los pesables de a 250 g
 const SALTO_PESABLE = 0.25;
@@ -72,14 +73,7 @@ export const agregarNuevos = (productos, items) =>
 
 const ordenarPorClave = (objeto) => Object.fromEntries(Object.entries(objeto).sort(([a], [b]) => a.localeCompare(b)));
 
-export const cargarProductos = async (archivo) => {
-  try {
-    return JSON.parse(await readFile(archivo, "utf8"));
-  } catch (error) {
-    if (error.code === "ENOENT") return {};
-    throw error;
-  }
-};
+export const cargarProductos = (archivo) => leerJson(archivo, {});
 
 export const guardarProductos = (archivo, productos) =>
   writeFile(archivo, `${JSON.stringify(ordenarPorClave(productos), null, 2)}\n`);

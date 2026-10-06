@@ -1,0 +1,123 @@
+.corridas {
+  display: grid;
+  gap: var(--espacio-6);
+}
+
+.acciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.accion {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--espacio-2);
+  padding: var(--espacio-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+}
+
+.descripcion {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+}
+
+.bloque {
+  display: grid;
+  gap: var(--espacio-3);
+}
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--texto-titulo);
+}
+
+.duracion {
+  color: var(--color-texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.separador {
+  flex: 1;
+}
+
+.lineas {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio);
+  background: var(--color-neutro-fondo);
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-chico);
+  white-space: pre-wrap;
+}
+
+.resumen {
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
+.resultados {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  list-style: none;
+}
+
+.resultado {
+  display: grid;
+  grid-template-columns: 130px minmax(120px, 1fr) minmax(160px, 2fr) auto;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-3);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.resultado:last-child {
+  border-bottom: 0;
+}
+
+.original {
+  font-weight: 600;
+}
+
+.producto {
+  color: var(--color-texto-suave);
+}
+
+.mensajeResultado {
+  grid-column: 2 / -1;
+  color: var(--color-error);
+  font-size: var(--texto-chico);
+}
+
+.nota {
+  color: var(--color-texto-suave);
+}
+
+@media (max-width: 640px) {
+  .resultado {
+    grid-template-columns: auto 1fr;
+  }
+
+  .mensajeResultado {
+    grid-column: 1 / -1;
+  }
+}
