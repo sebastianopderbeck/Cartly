@@ -5,6 +5,12 @@
     "pesable": false,
     "revisar": true
   },
+  "annette": {
+    "plu": "00588225",
+    "nombre": "Postre Chocolate DANETTE Pack X4 95gr",
+    "pesable": false,
+    "cantidad": 1
+  },
   "azucar": {
     "plu": "00614276",
     "nombre": "Azúcar La Campechana 1kg",
@@ -23,9 +29,56 @@
     "pesable": false,
     "revisar": true
   },
+  "cereal nesquik": {
+    "plu": "00567781",
+    "nombre": "NESQUIK Cereal X 400gr",
+    "pesable": false
+  },
+  "champinones": {
+    "plu": "00039644",
+    "nombre": "Champignon En Trozos CIUDAD DEL LAGO Lata 400 Gr",
+    "pesable": false
+  },
+  "chip": {
+    "plu": "00572240",
+    "nombre": "Premezcla Para Chipá Lucchetti 400g",
+    "pesable": false
+  },
+  "chuleta de cerdo": {
+    "plu": "00017700",
+    "nombre": "Chuleta De Paleta De Cerdo X KG",
+    "pesable": true
+  },
   "coca": {
     "plu": "00470499",
     "nombre": "Gaseosa Coca-Cola Sabor Original 220 Ml",
+    "pesable": false,
+    "cantidad": 8
+  },
+  "crema de leche": {
+    "plu": "00561312",
+    "nombre": "Crema De Leche Clasica Para Cocinar LAS TRES NIÑAS 200 Ml",
+    "pesable": false,
+    "cantidad": 2
+  },
+  "danette crema americana": {
+    "plu": "00624911",
+    "nombre": "Danette postre crema americana Pack x 2",
+    "pesable": false
+  },
+  "danette dulce de leche": {
+    "plu": "00607749",
+    "nombre": "Postre Dulce de leche Danette pack x4 95gr",
+    "pesable": false
+  },
+  "detergente para ropa": {
+    "plu": "00588922",
+    "nombre": "Jabón Líquido Para Ropa ARIEL Platinum Doypack 3lt",
+    "pesable": false
+  },
+  "flan danette": {
+    "plu": "00607750",
+    "nombre": "Flan Con Caramelo X4 DANETTE 380g",
     "pesable": false
   },
   "huevos": {
@@ -33,6 +86,11 @@
     "nombre": "Huevo blanco grande maple CYCLAMEN 30u",
     "pesable": false,
     "revisar": true
+  },
+  "huevos fritos": {
+    "plu": "00574958",
+    "nombre": "Papas Fritas Sabor Huevo Frito Ciudad Del Lago 140g",
+    "pesable": false
   },
   "jugo de naranja": {
     "plu": "00541132",
@@ -52,17 +110,103 @@
     "cantidad": 2,
     "revisar": true
   },
+  "macucas": {
+    "plu": "00508168",
+    "nombre": "Galletitas Rellenas Sabor Chocolate Macucas 110g",
+    "pesable": false,
+    "cantidad": 3
+  },
+  "manteca": {
+    "plu": "00003818",
+    "nombre": "Manteca LA SERENISIMA 200gr",
+    "pesable": false
+  },
   "mayonesa": {
     "plu": "00075721",
     "nombre": "Mayonesa NATURA Pouch 475 Gr",
     "pesable": false,
     "revisar": true
   },
+  "merengadas": {
+    "plu": "00543017",
+    "nombre": "Galletitas Rellenas Sabor Frutilla Merengadas 264 Grm",
+    "pesable": false
+  },
   "pan": {
     "plu": "00594800",
     "nombre": "Pan Blanco Artesano con Masa Madre 500g",
     "pesable": false,
     "revisar": true
+  },
+  "papas fritas papaya": {
+    "plu": "00505137",
+    "nombre": "Papas Fritas Acanaladas PEHUAMAR 250g",
+    "pesable": false,
+    "revisar": true
+  },
+  "papas lays provoleta": {
+    "plu": "00584006",
+    "nombre": "Papas Fritas Sabor Provoleta Lays 77g",
+    "pesable": false
+  },
+  "papas lays queso crema": {
+    "plu": "00567600",
+    "nombre": "Papas Fritas Queso Crema Y Cebolla Lays 77g",
+    "pesable": false
+  },
+  "perfume para lavarropas": {
+    "plu": "00610109",
+    "nombre": "Jabón Líquido Concentrado SKIP Para Ciclo Corto Limpieza Activa Doypack 800 Ml",
+    "pesable": false
+  },
+  "pilas": {
+    "plu": "00494445",
+    "nombre": "Pila Aaa THS Blister 6 Unidades",
+    "pesable": false
+  },
+  "pimienta blanca": {
+    "plu": "00525132",
+    "nombre": "Pimienta Blanca Molida Alicante Sob 50 Grm",
+    "pesable": false
+  },
+  "prensar": {
+    "plu": "00633392",
+    "nombre": "Jugo prensado de Pera 100% Fruggina 500ml",
+    "pesable": false,
+    "revisar": true
+  },
+  "rhodesia": {
+    "plu": "00140299",
+    "nombre": "Galletitas Dulces Rhodesia 22g",
+    "pesable": false,
+    "cantidad": 3
+  },
+  "roast beef": {
+    "plu": "00047985",
+    "nombre": "Roast Beef Estancias Coto X KG",
+    "pesable": true
+  },
+  "rolex": {
+    "plu": "00200427",
+    "nombre": "Band-Aid Transparente 40 Un",
+    "pesable": false,
+    "revisar": true
+  },
+  "sal fina": {
+    "plu": "00589889",
+    "nombre": "Sal Fina Dos Anclas 500g",
+    "pesable": false
+  },
+  "sala": {
+    "plu": "00051732",
+    "nombre": "Sal Fina En Saler Celusal Sal 250 Grm",
+    "pesable": false,
+    "revisar": true
+  },
+  "salchicha": {
+    "plu": "00578338",
+    "nombre": "Salchichas Sin Piel 12 Unidades Vienissima 460g",
+    "pesable": false
   },
   "salsa rancha": {
     "plu": "00535798",
@@ -75,6 +219,11 @@
     "nombre": "Vino Chenin Dulce Natural SANTA JULIA 269ml",
     "pesable": false,
     "revisar": true
+  },
+  "suavizante": {
+    "plu": "00550461",
+    "nombre": "Suavizante Para Ropa Concentrado Cuidado Escencial Comfort 1 Ltr",
+    "pesable": false
   },
   "yerba playadito": {
     "plu": "00502007",
