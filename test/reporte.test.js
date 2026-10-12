@@ -14,6 +14,17 @@ test("arma el resumen y el total del carrito", () => {
   assert.match(reporte.texto, /NO ENCONTRADO\s+Cosa rara/);
 });
 
+test("suma al resumen los recordatorios tildados", () => {
+  const resultados = [{ estado: "mapeado", original: "Leche", producto: { nombre: "Leche" }, cantidad: 1 }];
+  assert.equal(armarReporte(resultados, [], { tildados: 1 }).resumen, "1 producto en el carrito, 1 tildado en Recordatorios");
+  assert.equal(armarReporte(resultados, [], { tildados: 0 }).resumen, "1 producto en el carrito, 0 tildados en Recordatorios");
+  assert.equal(
+    armarReporte(resultados, [], { tildados: null }).resumen,
+    "1 producto en el carrito, no pude tildar los recordatorios",
+  );
+  assert.equal(armarReporte(resultados).resumen, "1 producto en el carrito");
+});
+
 test("guarda si fue una simulación", () => {
   assert.equal(armarReporte([], [], { simulado: true }).simulado, true);
   assert.equal(armarReporte([]).simulado, false);

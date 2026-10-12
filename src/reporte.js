@@ -20,7 +20,13 @@ const contar = (resultados, estado) => resultados.filter((resultado) => resultad
 
 const plural = (cantidad, singular, varios) => `${cantidad} ${cantidad === 1 ? singular : varios}`;
 
-export const armarReporte = (resultados, carrito = [], { simulado = false } = {}) => {
+const resumirTildados = (tildados) => {
+  if (tildados === undefined) return "";
+  if (tildados === null) return "no pude tildar los recordatorios";
+  return `${plural(tildados, "tildado", "tildados")} en Recordatorios`;
+};
+
+export const armarReporte = (resultados, carrito = [], { simulado = false, tildados } = {}) => {
   const agregados = contar(resultados, "mapeado") + contar(resultados, "nuevo");
   const resumen = [
     simulado
@@ -29,6 +35,7 @@ export const armarReporte = (resultados, carrito = [], { simulado = false } = {}
     contar(resultados, "nuevo") && `${plural(contar(resultados, "nuevo"), "nuevo", "nuevos")} para revisar`,
     contar(resultados, "noEncontrado") && plural(contar(resultados, "noEncontrado"), "no encontrado", "no encontrados"),
     contar(resultados, "error") && `${contar(resultados, "error")} con error`,
+    resumirTildados(tildados),
   ]
     .filter(Boolean)
     .join(", ");

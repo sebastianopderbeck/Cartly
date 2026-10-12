@@ -19,7 +19,14 @@ import {
   guardarProductos,
   resolverItem,
 } from "./productos.js";
-import { leerEntradaEstandar, leerRecordatorios, notificar } from "./recordatorios.js";
+import {
+  elegirParaTildar,
+  leerEntradaEstandar,
+  leerPendientes,
+  leerRecordatorios,
+  notificar,
+  tildarRecordatorios,
+} from "./recordatorios.js";
 import { armarReporte } from "./reporte.js";
 import { enSerie, esperar, esperarHasta } from "./util.js";
 
@@ -82,6 +89,14 @@ const cargarCarrito = async (page, items) => {
   );
 };
 
+const tildarCargados = (resultados) =>
+  leerPendientes(config.listaRecordatorios)
+    .then((pendientes) => tildarRecordatorios(elegirParaTildar(pendientes, resultados)))
+    .catch((error) => {
+      console.error(`No pude tildar los recordatorios: ${error.message}`);
+      return null;
+    });
+
 const guardarReporte = async (reporte) => {
   await mkdir(config.carpetaDatos, { recursive: true });
   const contenido = JSON.stringify({ fecha: new Date().toISOString(), ...reporte }, null, 2);
@@ -107,8 +122,9 @@ const main = async () => {
   const resultados = opciones.simular ? resueltos : await cargarCarrito(page, resueltos);
   const carrito = opciones.simular ? [] : await llamar(page, "leerCarrito");
   if (!opciones.simular) await page.goto(config.urlCarrito, { waitUntil: "domcontentloaded" });
+  const tildados = opciones.simular ? undefined : await tildarCargados(resultados);
 
-  const reporte = armarReporte(resultados, carrito, { simulado: opciones.simular });
+  const reporte = armarReporte(resultados, carrito, { simulado: opciones.simular, tildados });
   console.log(reporte.texto);
   await guardarReporte(reporte);
   await notificar(reporte.resumen);

@@ -7,7 +7,8 @@ Todos los lunes a la mañana lee tu lista **Compras** de Recordatorios, carga es
 1. Lee los recordatorios pendientes de la lista (por ejemplo `Leche x2`, `Banana x 1,5`, `Yerba Playadito`).
 2. Busca cada uno en `productos.json`. Si no está, lo busca en Coto, elige el resultado más parecido y lo guarda en `productos.json` con `"revisar": true`.
 3. Abre un Chrome con un perfil propio, logueado en Coto, y carga el carrito con la API del sitio (la misma que usa el botón "Agregar").
-4. Deja Chrome en `coto.com.ar/carrito`, te manda una notificación con el resumen y guarda el detalle en `data/ultimo-reporte.json`.
+4. Tilda en Recordatorios los productos que quedaron cargados en el carrito. Los ignorados, los no encontrados y los que dieron error quedan sin tildar. `npm run sugerir` no tilda nada.
+5. Deja Chrome en `coto.com.ar/carrito`, te manda una notificación con el resumen y guarda el detalle en `data/ultimo-reporte.json`.
 
 ## Instalación (una sola vez)
 
@@ -79,7 +80,7 @@ Si preferís que el script lea Recordatorios solo, alcanza con el paso 3 sin ent
 
 | Comando | Qué hace |
 |---|---|
-| `npm start` | Lee Recordatorios y llena el carrito |
+| `npm start` | Lee Recordatorios, llena el carrito y tilda lo que cargó |
 | `npm run sugerir` | Lee Recordatorios y completa `productos.json`, sin tocar el carrito |
 | `npm run probar` | Igual que sugerir, pero con `ejemplos/lista.txt` |
 | `npm run login` | Abre el Chrome de compras para iniciar sesión |
