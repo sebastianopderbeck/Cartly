@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -10,6 +10,7 @@ import {
   cargarProductos,
   conProductoNuevo,
   elegirResultado,
+  modificarProductos,
   resolverItem,
 } from "../src/productos.js";
 import { parsearLinea } from "../src/lista.js";
@@ -76,4 +77,19 @@ test("un productos.json roto da un error que nombra el archivo", async () => {
   await writeFile(archivo, "{ leche: ");
   await assert.rejects(cargarProductos(archivo), /productos\.json no es un JSON válido/);
   assert.deepEqual(await cargarProductos(path.join(carpeta, "no-existe.json")), {});
+});
+
+test("modifica productos.json de a un cambio por vez, sin perder los simultáneos aunque uno falle", async () => {
+  const archivo = path.join(await mkdtemp(path.join(os.tmpdir(), "coto-productos-")), "productos.json");
+  await writeFile(archivo, JSON.stringify({ leche: productos.leche }));
+  const [conPan, , conArroz] = await Promise.allSettled([
+    modificarProductos(archivo, (actuales) => ({ ...actuales, pan: { plu: "00000001", nombre: "Pan" } })),
+    modificarProductos(archivo, () => {
+      throw new Error("no se pudo");
+    }),
+    modificarProductos(archivo, (actuales) => ({ ...actuales, arroz: { plu: "00000002", nombre: "Arroz" } })),
+  ]);
+  assert.equal(conPan.status, "fulfilled");
+  assert.equal(conArroz.status, "fulfilled");
+  assert.deepEqual(Object.keys(JSON.parse(await readFile(archivo, "utf8"))), ["arroz", "leche", "pan"]);
 });

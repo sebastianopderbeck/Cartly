@@ -1,7 +1,6 @@
 // Mapeo entre lo que escribís en la lista y el producto de Coto (productos.json).
-import { writeFile } from "node:fs/promises";
 import { normalizar } from "./lista.js";
-import { leerJson } from "./util.js";
+import { guardarJson, leerJson } from "./util.js";
 
 // Coto vende los pesables de a 250 g
 const SALTO_PESABLE = 0.25;
@@ -75,5 +74,17 @@ const ordenarPorClave = (objeto) => Object.fromEntries(Object.entries(objeto).so
 
 export const cargarProductos = (archivo) => leerJson(archivo, {});
 
-export const guardarProductos = (archivo, productos) =>
-  writeFile(archivo, `${JSON.stringify(ordenarPorClave(productos), null, 2)}\n`);
+export const guardarProductos = (archivo, productos) => guardarJson(archivo, ordenarPorClave(productos));
+
+const cambiosEnCurso = new Map();
+
+export const modificarProductos = (archivo, cambiar) => {
+  const anterior = cambiosEnCurso.get(archivo) ?? Promise.resolve();
+  const resultado = anterior.then(async () => {
+    const productos = cambiar(await cargarProductos(archivo));
+    await guardarProductos(archivo, productos);
+    return productos;
+  });
+  cambiosEnCurso.set(archivo, resultado.catch(() => undefined));
+  return resultado;
+};

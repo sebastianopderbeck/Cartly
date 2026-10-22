@@ -1,4 +1,5 @@
-import { readFile } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as esperar } from "node:timers/promises";
 
@@ -25,6 +26,18 @@ export const leerJson = async (archivo, siFalta) => {
   } catch (error) {
     if (error.code === "ENOENT") return siFalta;
     if (error instanceof SyntaxError) throw new Error(`${path.basename(archivo)} no es un JSON válido: ${error.message}`);
+    throw error;
+  }
+};
+
+export const guardarJson = async (archivo, datos) => {
+  await mkdir(path.dirname(archivo), { recursive: true });
+  const temporal = path.join(path.dirname(archivo), `.${path.basename(archivo)}.${randomUUID()}.tmp`);
+  try {
+    await writeFile(temporal, `${JSON.stringify(datos, null, 2)}\n`);
+    await rename(temporal, archivo);
+  } catch (error) {
+    await rm(temporal, { force: true });
     throw error;
   }
 };
