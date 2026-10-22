@@ -4,6 +4,7 @@ import { crearClienteCoto } from "./coto.js";
 import { crearCorridas } from "./corridas.js";
 import { crearApi } from "./index.js";
 import { crearOcupado } from "./ocupado.js";
+import { crearOfertas } from "./ofertas.js";
 
 export const panelApi = () => ({
   name: "coto-panel-api",
@@ -15,6 +16,14 @@ export const panelApi = () => ({
       ocupado,
     });
     const coto = crearClienteCoto({ archivoAjustes: ARCHIVO_AJUSTES });
+    const ofertas = crearOfertas({
+      archivoAjustes: ARCHIVO_AJUSTES,
+      archivoProductos: ARCHIVO_PRODUCTOS,
+      carpetaDatos: CARPETA_DATOS,
+      coto,
+      corridas,
+      ocupado,
+    });
     server.middlewares.use(
       crearApi({
         archivoProductos: ARCHIVO_PRODUCTOS,
@@ -23,6 +32,7 @@ export const panelApi = () => ({
         corridas,
         coto,
         ocupado,
+        ofertas,
       }),
     );
   },
