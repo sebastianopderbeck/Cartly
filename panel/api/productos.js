@@ -1,5 +1,5 @@
 import { normalizar } from "../../src/lista.js";
-import { cargarProductos, guardarProductos } from "../../src/productos.js";
+import { cargarProductos, modificarProductos } from "../../src/productos.js";
 import { ErrorApi } from "./http.js";
 import { completarPlu, esPlu } from "./plu.js";
 
@@ -62,8 +62,7 @@ export const rutasDeProductos = ({ archivoProductos, corridas }) => [
       corridas.asegurarLibre();
       const clave = leerClave(parametros);
       const mapeo = validarMapeo(cuerpo);
-      const productos = await cargarProductos(archivoProductos);
-      await guardarProductos(archivoProductos, { ...productos, [clave]: mapeo });
+      await modificarProductos(archivoProductos, (productos) => ({ ...productos, [clave]: mapeo }));
       return aProducto([clave, mapeo]);
     },
   },
@@ -73,12 +72,10 @@ export const rutasDeProductos = ({ archivoProductos, corridas }) => [
     manejar: async ({ parametros }) => {
       corridas.asegurarLibre();
       const clave = leerClave(parametros);
-      const productos = await cargarProductos(archivoProductos);
-      if (!Object.hasOwn(productos, clave)) throw new ErrorApi(404, `No existe el producto "${clave}"`);
-      await guardarProductos(
-        archivoProductos,
-        Object.fromEntries(Object.entries(productos).filter(([otra]) => otra !== clave)),
-      );
+      await modificarProductos(archivoProductos, (productos) => {
+        if (!Object.hasOwn(productos, clave)) throw new ErrorApi(404, `No existe el producto "${clave}"`);
+        return Object.fromEntries(Object.entries(productos).filter(([otra]) => otra !== clave));
+      });
       return null;
     },
   },

@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { formatearDuracion, formatearPesos, textoCantidad } from "./formato";
+import {
+  formatearAntiguedad,
+  formatearDia,
+  formatearDuracion,
+  formatearFecha,
+  formatearPesos,
+  textoCantidad,
+} from "./formato";
 
 describe("formato", () => {
   it("formatea pesos argentinos", () => {
@@ -17,5 +24,17 @@ describe("formato", () => {
     expect(formatearDuracion(42_000)).toBe("0:42");
     expect(formatearDuracion(70_500)).toBe("1:10");
     expect(formatearDuracion(-5)).toBe("0:00");
+  });
+
+  it("dice hace cuánto", () => {
+    const ahora = new Date("2026-10-22T12:00:00Z");
+    expect(formatearAntiguedad("2026-10-22T11:59:40Z", ahora)).toBe("recién");
+    expect(formatearAntiguedad("2026-10-22T11:58:00Z", ahora)).toBe("hace 2 min");
+    expect(formatearAntiguedad("2026-10-22T09:00:00Z", ahora)).toBe("hace 3 h");
+    expect(formatearAntiguedad("2026-10-20T12:00:00Z", ahora)).toBe(formatearFecha("2026-10-20T12:00:00Z"));
+  });
+
+  it("muestra el día como dd/mm", () => {
+    expect(formatearDia("2026-09-02T12:00:00")).toBe("02/09");
   });
 });

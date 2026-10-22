@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 
-export type Pestana = "productos" | "ajustes" | "corridas";
+export type Pestana = "productos" | "ofertas" | "ajustes" | "corridas";
 
 interface Ubicacion {
   pestana: Pestana;
   parametros: URLSearchParams;
 }
 
-const PESTANAS: Pestana[] = ["productos", "ajustes", "corridas"];
+const PESTANAS: Pestana[] = ["productos", "ofertas", "ajustes", "corridas"];
 
 export const leerHash = (hash: string): Ubicacion => {
   const [ruta = "", consulta = ""] = hash.replace(/^#\/?/, "").split("?");

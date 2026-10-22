@@ -93,6 +93,15 @@ test("borra un mapeo y avisa si no existe", async () => {
   assert.equal((await servidor.pedir("DELETE", "/api/productos/constructor")).status, 404);
 });
 
+test("dos ediciones simultáneas guardan las dos", async () => {
+  const guardar = (clave, plu) => servidor.pedir("PUT", `/api/productos/${clave}`, { plu, nombre: clave, pesable: false });
+  const respuestas = await Promise.all([guardar("arroz", "1"), guardar("fideos", "2")]);
+  assert.deepEqual(respuestas.map(({ status }) => status), [200, 200]);
+  const productos = await leerArchivo();
+  assert.equal(productos.arroz.plu, "00000001");
+  assert.equal(productos.fideos.plu, "00000002");
+});
+
 test("no deja editar mientras corre sugerir o start, pero sí listar", async () => {
   corridas.ocupada = true;
   assert.equal((await servidor.pedir("PUT", "/api/productos/leche", { ignorar: true })).status, 409);

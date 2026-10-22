@@ -1,0 +1,50 @@
+{
+  "domicilio": {
+    "Almacén": [
+      {
+        "cantidad": 1,
+        "commerceItem": {
+          "catalogRefId": "sku00510039",
+          "productDisplayName": "Ketchup HELLMANNS Regular 500 G",
+          "quantity": 1000
+        }
+      },
+      {
+        "cantidad": 3,
+        "commerceItem": {
+          "catalogRefId": "sku00134868",
+          "productDisplayName": "Rocklets Chocolate Grageas ARCOR 25 G",
+          "quantity": 3000
+        }
+      }
+    ],
+    "Frescos": [
+      {
+        "cantidad": 1.8,
+        "commerceItem": {
+          "catalogRefId": "sku00042214",
+          "productDisplayName": "Suprema Sin Piel X Kg Congelado",
+          "quantity": 1800
+        }
+      },
+      {
+        "cantidad": 0.25,
+        "commerceItem": {
+          "catalogRefId": "sku00000535",
+          "productDisplayName": "Manzana Roja X Kg",
+          "quantity": 250
+        }
+      }
+    ],
+    "Limpieza": [
+      {
+        "cantidad": 1,
+        "commerceItem": {
+          "catalogRefId": "sku00268583",
+          "productDisplayName": "Bolsas De Residuos Consorcio TASK 50x70 X 10 U",
+          "quantity": 1000
+        }
+      }
+    ]
+  }
+}

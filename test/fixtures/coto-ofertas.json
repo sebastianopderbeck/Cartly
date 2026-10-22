@@ -1,0 +1,632 @@
+{
+  "response": {
+    "total_num_results": 13,
+    "results": [
+      {
+        "data": {
+          "id": "prod00000446",
+          "sku_plu": 446,
+          "sku_display_name": "Banana Cavendish X Kg",
+          "sale_type": [
+            "Todas las Ofertas",
+            "Otras Ofertas"
+          ],
+          "discounts": [
+            {
+              "discountPrice": "$1999.00",
+              "regularPriceText": "Precio Contado: $3999",
+              "discountText": null
+            }
+          ],
+          "product_weighable": 1,
+          "product_list_price": 3999,
+          "product_medium_image_url": "https://static.cotodigital3.com.ar/sitios/fotos/medium/00000400/00000446.jpg",
+          "price": [
+            {
+              "store": "090",
+              "listPrice": 3999
+            },
+            {
+              "store": "200",
+              "listPrice": 3700
+            }
+          ],
+          "groups": [
+            {
+              "group_id": "catv00001255",
+              "display_name": "Frescos",
+              "path": "/categoria"
+            },
+            {
+              "group_id": "catv00001303",
+              "display_name": "Frutas y Verduras",
+              "path": "/categoria/catv00001255"
+            },
+            {
+              "group_id": "catv00001303x",
+              "display_name": "Frutas y Verduras Detalle",
+              "path": "/categoria/catv00001255/catv00001303"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "prod00228676",
+          "sku_plu": 228676,
+          "sku_display_name": "Manteca TONADITA 200g",
+          "sale_type": [
+            "Todas las Ofertas",
+            "Hasta 30% DTO!!"
+          ],
+          "discounts": [
+            {
+              "discountPrice": "$3298.81",
+              "regularPriceText": "Precio Contado: $4399",
+              "discountText": "25%Dto"
+            }
+          ],
+          "product_weighable": 0,
+          "product_list_price": 4399,
+          "product_medium_image_url": "https://static.cotodigital3.com.ar/sitios/fotos/medium/00228600/00228676.jpg",
+          "price": [
+            {
+              "store": "090",
+              "listPrice": 4399
+            },
+            {
+              "store": "200",
+              "listPrice": 4100
+            }
+          ],
+          "groups": [
+            {
+              "group_id": "catv00001255",
+              "display_name": "Frescos",
+              "path": "/categoria"
+            },
+            {
+              "group_id": "catv00001301",
+              "display_name": "Lácteos",
+              "path": "/categoria/catv00001255"
+            },
+            {
+              "group_id": "catv00001301x",
+              "display_name": "Lácteos Detalle",
+              "path": "/categoria/catv00001255/catv00001301"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "prod00224956",
+          "sku_plu": 224956,
+          "sku_display_name": "Crema De Leche Doble MILKAUT 200cc",
+          "sale_type": [
+            "Todas las Ofertas",
+            "2X1"
+          ],
+          "discounts": [
+            {
+              "discountPrice": "$1200.00",
+              "regularPriceText": "Precio Contado: $2400",
+              "discountText": "2x1"
+            }
+          ],
+          "product_weighable": 0,
+          "product_list_price": 2400,
+          "product_medium_image_url": "https://static.cotodigital3.com.ar/sitios/fotos/medium/00224900/00224956.jpg",
+          "price": [
+            {
+              "store": "090",
+              "listPrice": 2400
+            },
+            {
+              "store": "200",
+              "listPrice": 2250
+            }
+          ],
+          "groups": [
+            {
+              "group_id": "catv00001255",
+              "display_name": "Frescos",
+              "path": "/categoria"
+            },
+            {
+              "group_id": "catv00001301",
+              "display_name": "Lácteos",
+              "path": "/categoria/catv00001255"
+            },
+            {
+              "group_id": "catv00001301x",
+              "display_name": "Lácteos Detalle",
+              "path": "/categoria/catv00001255/catv00001301"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "prod00532829",
+          "sku_plu": 532829,
+          "sku_display_name": "PLUSBELLE Jabón Tocador Surtido 3x120g",
+          "sale_type": [
+            "Todas las Ofertas",
+            "3X2"
+          ],
+          "discounts": [
+            {
+              "discountPrice": "$2100.00",
+              "regularPriceText": "Precio Contado: $3150",
+              "discountText": "3x2"
+            }
+          ],
+          "product_weighable": 0,
+          "product_list_price": 3150,
+          "product_medium_image_url": "https://static.cotodigital3.com.ar/sitios/fotos/medium/00532800/00532829.jpg",
+          "price": [
+            {
+              "store": "090",
+              "listPrice": 3150
+            },
+            {
+              "store": "200",
+              "listPrice": 3000
+            }
+          ],
+          "groups": [
+            {
+              "group_id": "catv00001257",
+              "display_name": "Perfumería",
+              "path": "/categoria"
+            },
+            {
+              "group_id": "catv00001310",
+              "display_name": "Higiene",
+              "path": "/categoria/catv00001257"
+            },
+            {
+              "group_id": "catv00001310x",
+              "display_name": "Higiene Detalle",
+              "path": "/categoria/catv00001257/catv00001310"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "prod00470498",
+          "sku_plu": 470498,
+          "sku_display_name": "Gaseosa Coca-Cola Sin Azúcar 220 Ml",
+          "sale_type": [
+            "Todas las Ofertas",
+            "8X7"
+          ],
+          "discounts": [
+            {
+              "discountPrice": "$825.00",
+              "regularPriceText": "Precio Contado: $1100",
+              "discountText": "8x6"
+            }
+          ],
+          "product_weighable": 0,
+          "product_list_price": 1100,
+          "product_medium_image_url": "https://static.cotodigital3.com.ar/sitios/fotos/medium/00470400/00470498.jpg",
+          "price": [
+            {
+              "store": "090",
+              "listPrice": 1100
+            },
+            {
+              "store": "200",
+              "listPrice": 1050
+            }
+          ],
+          "groups": [
+            {
+              "group_id": "catv00001256",
+              "display_name": "Bebidas",
+              "path": "/categoria"
+            },
+            {
+              "group_id": "catv00001320",
+              "display_name": "Gaseosas",
+              "path": "/categoria/catv00001256"
+            },
+            {
+              "group_id": "catv00001320x",
+              "display_name": "Gaseosas Detalle",
+              "path": "/categoria/catv00001256/catv00001320"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "prod00179844",
+          "sku_plu": 179844,
+          "sku_display_name": "Gaseosa Coca-Cola Zero 354 Ml",
+          "sale_type": [
+            "Todas las Ofertas",
+            "6X5"
+          ],
+          "discounts": [
+            {
+              "discountPrice": "$1100.00",
+              "regularPriceText": "Precio Contado: $1650",
+              "discountText": "6x4"
+            }
+          ],
+          "product_weighable": 0,
+          "product_list_price": 1650,
+          "product_medium_image_url": "https://static.cotodigital3.com.ar/sitios/fotos/medium/00179800/00179844.jpg",
+          "price": [
+            {
+              "store": "090",
+              "listPrice": 1650
+            },
+            {
+              "store": "200",
+              "listPrice": 1600
+            }
+          ],
+          "groups": [
+            {
+              "group_id": "catv00001256",
+              "display_name": "Bebidas",
+              "path": "/categoria"
+            },
+            {
+              "group_id": "catv00001320",
+              "display_name": "Gaseosas",
+              "path": "/categoria/catv00001256"
+            },
+            {
+              "group_id": "catv00001320x",
+              "display_name": "Gaseosas Detalle",
+              "path": "/categoria/catv00001256/catv00001320"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "prod00562326",
+          "sku_plu": 562326,
+          "sku_display_name": "Crema De Leche Pasteurizada Tonadita 350cmq",
+          "sale_type": [
+            "Todas las Ofertas",
+            "Llevando 2 (Hasta 30% DTO!!)"
+          ],
+          "discounts": [
+            {
+              "discountPrice": "$2625.00",
+              "regularPriceText": "Precio Contado: $3500",
+              "discountText": "25%Dto"
+            }
+          ],
+          "product_weighable": 0,
+          "product_list_price": 3500,
+          "product_medium_image_url": "https://static.cotodigital3.com.ar/sitios/fotos/medium/00562300/00562326.jpg",
+          "price": [
+            {
+              "store": "090",
+              "listPrice": 3500
+            },
+            {
+              "store": "200",
+              "listPrice": 3300
+            }
+          ],
+          "groups": [
+            {
+              "group_id": "catv00001255",
+              "display_name": "Frescos",
+              "path": "/categoria"
+            },
+            {
+              "group_id": "catv00001301",
+              "display_name": "Lácteos",
+              "path": "/categoria/catv00001255"
+            },
+            {
+              "group_id": "catv00001301x",
+              "display_name": "Lácteos Detalle",
+              "path": "/categoria/catv00001255/catv00001301"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "prod00017309",
+          "sku_plu": 17309,
+          "sku_display_name": "Empanada de Vacío y Provoleta 1u",
+          "sale_type": [
+            "Todas las Ofertas",
+            "Llevando 6 (Hasta 50% DTO!!)"
+          ],
+          "discounts": [
+            {
+              "discountPrice": "$1250.00",
+              "regularPriceText": "Precio Contado: $2500",
+              "discountText": "50%Dto"
+            }
+          ],
+          "product_weighable": 0,
+          "product_list_price": 2500,
+          "product_medium_image_url": "https://static.cotodigital3.com.ar/sitios/fotos/medium/00017300/00017309.jpg",
+          "price": [
+            {
+              "store": "090",
+              "listPrice": 2500
+            },
+            {
+              "store": "200",
+              "listPrice": 2400
+            }
+          ],
+          "groups": [
+            {
+              "group_id": "catv00001255",
+              "display_name": "Frescos",
+              "path": "/categoria"
+            },
+            {
+              "group_id": "catv00001302",
+              "display_name": "Comidas Elaboradas",
+              "path": "/categoria/catv00001255"
+            },
+            {
+              "group_id": "catv00001302x",
+              "display_name": "Comidas Elaboradas Detalle",
+              "path": "/categoria/catv00001255/catv00001302"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "prod00612393",
+          "sku_plu": 612393,
+          "sku_display_name": "Yogur Griego Natural Firme 190g",
+          "sale_type": [
+            "Todas las Ofertas",
+            "2da Unid 70% DTO!! "
+          ],
+          "discounts": [
+            {
+              "discountPrice": "$1530.00",
+              "regularPriceText": "Precio Contado: $1800",
+              "discountText": "70% 2da"
+            }
+          ],
+          "product_weighable": 0,
+          "product_list_price": 1800,
+          "product_medium_image_url": "https://static.cotodigital3.com.ar/sitios/fotos/medium/00612300/00612393.jpg",
+          "price": [
+            {
+              "store": "090",
+              "listPrice": 1800
+            },
+            {
+              "store": "200",
+              "listPrice": 1700
+            }
+          ],
+          "groups": [
+            {
+              "group_id": "catv00001255",
+              "display_name": "Frescos",
+              "path": "/categoria"
+            },
+            {
+              "group_id": "catv00001301",
+              "display_name": "Lácteos",
+              "path": "/categoria/catv00001255"
+            },
+            {
+              "group_id": "catv00001301x",
+              "display_name": "Lácteos Detalle",
+              "path": "/categoria/catv00001255/catv00001301"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "prod00568924",
+          "sku_plu": 568924,
+          "sku_display_name": "Queso Blanco Light Tregar 290g",
+          "sale_type": [
+            "Todas las Ofertas",
+            "2da Unid 50% DTO!!"
+          ],
+          "discounts": [
+            {
+              "discountPrice": "$3000.00",
+              "regularPriceText": "Precio Contado: $4000",
+              "discountText": "50% 2da"
+            }
+          ],
+          "product_weighable": 0,
+          "product_list_price": 4000,
+          "product_medium_image_url": "https://static.cotodigital3.com.ar/sitios/fotos/medium/00568900/00568924.jpg",
+          "price": [
+            {
+              "store": "090",
+              "listPrice": 4000
+            },
+            {
+              "store": "200",
+              "listPrice": 3900
+            }
+          ],
+          "groups": [
+            {
+              "group_id": "catv00001255",
+              "display_name": "Frescos",
+              "path": "/categoria"
+            },
+            {
+              "group_id": "catv00001304",
+              "display_name": "Quesos",
+              "path": "/categoria/catv00001255"
+            },
+            {
+              "group_id": "catv00001304x",
+              "display_name": "Quesos Detalle",
+              "path": "/categoria/catv00001255/catv00001304"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "prod00231383",
+          "sku_plu": 231383,
+          "sku_display_name": "Suprema Rebozada Congelada COTO 500g",
+          "sale_type": [
+            "Todas las Ofertas",
+            "Exclusivas"
+          ],
+          "discounts": [
+            {
+              "discountPrice": "$4500.00",
+              "regularPriceText": "Precio Contado: $7500",
+              "discountText": "40%Dto"
+            }
+          ],
+          "product_weighable": 0,
+          "product_list_price": 7500,
+          "product_medium_image_url": "https://static.cotodigital3.com.ar/sitios/fotos/medium/00231300/00231383.jpg",
+          "price": [
+            {
+              "store": "090",
+              "listPrice": 7500
+            },
+            {
+              "store": "200",
+              "listPrice": 7200
+            }
+          ],
+          "groups": [
+            {
+              "group_id": "catv00001296",
+              "display_name": "Congelados",
+              "path": "/categoria"
+            },
+            {
+              "group_id": "catv00001330",
+              "display_name": "Rebozados",
+              "path": "/categoria/catv00001296"
+            },
+            {
+              "group_id": "catv00001330x",
+              "display_name": "Rebozados Detalle",
+              "path": "/categoria/catv00001296/catv00001330"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "prod00478989",
+          "sku_plu": 478989,
+          "sku_display_name": "Gaseosa Coca-Cola Zero 1,75l",
+          "sale_type": [
+            "Todas las Ofertas",
+            "Miembros Comunidad",
+            "Otras Ofertas"
+          ],
+          "discounts": [
+            {
+              "discountPrice": "$2975.00",
+              "regularPriceText": "Precio Contado: $3500",
+              "discountText": "15%"
+            }
+          ],
+          "product_weighable": 0,
+          "product_list_price": 3500,
+          "product_medium_image_url": "https://static.cotodigital3.com.ar/sitios/fotos/medium/00478900/00478989.jpg",
+          "price": [
+            {
+              "store": "090",
+              "listPrice": 3500
+            },
+            {
+              "store": "200",
+              "listPrice": 3400
+            }
+          ],
+          "groups": [
+            {
+              "group_id": "catv00001256",
+              "display_name": "Bebidas",
+              "path": "/categoria"
+            },
+            {
+              "group_id": "catv00001320",
+              "display_name": "Gaseosas",
+              "path": "/categoria/catv00001256"
+            },
+            {
+              "group_id": "catv00001320x",
+              "display_name": "Gaseosas Detalle",
+              "path": "/categoria/catv00001256/catv00001320"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "prod00494849",
+          "sku_plu": 494849,
+          "sku_display_name": "Leche Multidefensas 1% LA SERENISIMA Sachet 1l",
+          "sale_type": [
+            "Todas las Ofertas",
+            "Otras Ofertas"
+          ],
+          "discounts": [
+            {
+              "discountPrice": "$1500.00",
+              "regularPriceText": "Precio Contado:",
+              "discountText": null
+            }
+          ],
+          "product_weighable": 0,
+          "product_list_price": 1700,
+          "product_medium_image_url": "https://static.cotodigital3.com.ar/sitios/fotos/medium/00494800/00494849.jpg",
+          "price": [
+            {
+              "store": "090",
+              "listPrice": 1700
+            },
+            {
+              "store": "200",
+              "listPrice": 1650
+            }
+          ],
+          "groups": [
+            {
+              "group_id": "catv00001255",
+              "display_name": "Frescos",
+              "path": "/categoria"
+            },
+            {
+              "group_id": "catv00001301",
+              "display_name": "Lácteos",
+              "path": "/categoria/catv00001255"
+            },
+            {
+              "group_id": "catv00001301x",
+              "display_name": "Lácteos Detalle",
+              "path": "/categoria/catv00001255/catv00001301"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

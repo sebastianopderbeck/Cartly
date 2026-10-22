@@ -40,6 +40,13 @@ export const tildarRecordatorios = async (ids) => {
   return ids.length;
 };
 
+export const agregarRecordatorio = async (nombreLista, texto) => {
+  await ejecutarJxa(
+    `const app = Application("Reminders");
+    app.lists.byName(${JSON.stringify(nombreLista)}).reminders.push(app.Reminder({ name: ${JSON.stringify(texto)} }));`,
+  );
+};
+
 export const leerEntradaEstandar = async () => {
   const partes = [];
   for await (const parte of process.stdin) partes.push(parte);

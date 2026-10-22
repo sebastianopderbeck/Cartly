@@ -6,6 +6,7 @@ export interface Carga<T> {
   setDatos: Dispatch<SetStateAction<T | null>>;
   cargando: boolean;
   error: ErrorApi | null;
+  setError: Dispatch<SetStateAction<ErrorApi | null>>;
 }
 
 export const useCarga = <T>(cargar: () => Promise<T>, dependencias: DependencyList): Carga<T> => {
@@ -32,5 +33,5 @@ export const useCarga = <T>(cargar: () => Promise<T>, dependencias: DependencyLi
     };
   }, dependencias);
 
-  return { datos, setDatos, cargando, error };
+  return { datos, setDatos, cargando, error, setError };
 };

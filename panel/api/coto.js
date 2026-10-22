@@ -11,6 +11,7 @@ export const crearClienteCoto = ({ archivoAjustes, dependencias = {} }) => {
   const usar = { ...DEPENDENCIAS, ...dependencias };
   let conexion = null;
   let paginaPropia = null;
+  let preparando = null;
 
   const conectarChrome = async (chrome) => {
     await usar.abrirChrome(chrome, URL_INICIO);
@@ -59,9 +60,16 @@ export const crearClienteCoto = ({ archivoAjustes, dependencias = {} }) => {
     throw new ErrorApi(502, "No pude leer la clave de búsqueda de Coto. Probá de nuevo en unos segundos.");
   };
 
+  const prepararCompartida = () => {
+    preparando ??= prepararPagina().finally(() => {
+      preparando = null;
+    });
+    return preparando;
+  };
+
   const conPagina = async (accion) => {
     try {
-      return await accion(await prepararPagina());
+      return await accion(await prepararCompartida());
     } catch (error) {
       throw error instanceof ErrorApi ? error : new ErrorApi(502, `No pude hablar con Coto: ${error.message}`);
     }
@@ -73,5 +81,17 @@ export const crearClienteCoto = ({ archivoAjustes, dependencias = {} }) => {
         usar.llamar(page, "buscar", { texto, sucursal: ajustes.sucursal, clave: ajustes.claveBusqueda, limite: 10 }),
       ),
     detalle: (plu) => conPagina(({ page }) => usar.llamar(page, "detalle", { plu })),
+    ofertas: ({ grupo, pagina }) =>
+      conPagina(({ page, ajustes }) =>
+        usar.llamar(page, "ofertas", {
+          sucursal: ajustes.sucursal,
+          clave: ajustes.claveBusqueda,
+          grupo,
+          pagina,
+          limite: 200,
+        }),
+      ),
+    pedidos: () => conPagina(({ page }) => usar.llamar(page, "pedidos", { cantidad: 50, desde: 0 })),
+    detallePedido: (orderId) => conPagina(({ page }) => usar.llamar(page, "detallePedido", { orderId })),
   };
 };

@@ -1,4 +1,5 @@
 import type {
+  AgregadoALista,
   Ajustes,
   Corrida,
   DetalleProducto,
@@ -7,6 +8,7 @@ import type {
   ProductoGuardable,
   Reporte,
   ResultadoBusqueda,
+  ResultadoOfertas,
   TipoCorrida,
 } from "./tipos";
 
@@ -60,4 +62,7 @@ export const api = {
   iniciarCorrida: (tipo: TipoCorrida) => pedir<Corrida>("POST", "/corridas", { tipo }),
   cancelarCorrida: () => pedir<Corrida>("POST", "/corridas/actual/cancelar"),
   reporte: () => pedir<Reporte | null>("GET", "/reporte"),
+  ofertas: () => pedir<ResultadoOfertas | null>("GET", "/ofertas"),
+  revisarOfertas: () => pedir<ResultadoOfertas>("POST", "/ofertas/revisar"),
+  agregarALista: (plu: string) => pedir<AgregadoALista>("POST", "/ofertas/lista", { plu }),
 };

@@ -11,14 +11,15 @@ const ACCIONES: { tipo: TipoCorrida; descripcion: string; variante: VarianteBoto
 
 interface AccionesProps {
   deshabilitado: boolean;
+  bloqueadas?: TipoCorrida[];
   onCorrer: (tipo: TipoCorrida) => void;
 }
 
-const Acciones = ({ deshabilitado, onCorrer }: AccionesProps) => (
+const Acciones = ({ deshabilitado, bloqueadas = [], onCorrer }: AccionesProps) => (
   <ul className={styles.acciones}>
     {ACCIONES.map(({ tipo, descripcion, variante }) => (
       <li key={tipo} className={styles.accion}>
-        <Boton variante={variante} disabled={deshabilitado} onClick={() => onCorrer(tipo)}>
+        <Boton variante={variante} disabled={deshabilitado || bloqueadas.includes(tipo)} onClick={() => onCorrer(tipo)}>
           {NOMBRE_CORRIDA[tipo]}
         </Boton>
         <p className={styles.descripcion}>{descripcion}</p>
