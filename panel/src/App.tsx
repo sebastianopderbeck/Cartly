@@ -2,6 +2,7 @@ import clsx from "clsx";
 import type { ComponentType } from "react";
 import Aviso from "./componentes/Aviso/Aviso";
 import { ProveedorCorrida, useCorridaActual } from "./contexto/CorridaContext";
+import { ProveedorOfertas } from "./contexto/OfertasContext";
 import { ProveedorProductos, useProductosActuales } from "./contexto/ProductosContext";
 import { NOMBRE_CORRIDA } from "./etiquetas";
 import { armarHash, type Pestana, useNavegacion } from "./navegacion";
@@ -77,7 +78,9 @@ const Panel = () => {
 const App = () => (
   <ProveedorCorrida>
     <ProveedorProductos>
-      <Panel />
+      <ProveedorOfertas>
+        <Panel />
+      </ProveedorOfertas>
     </ProveedorProductos>
   </ProveedorCorrida>
 );
