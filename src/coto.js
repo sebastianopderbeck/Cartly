@@ -64,6 +64,27 @@ export const instalarApiCoto = () => {
       };
     },
 
+    ofertas: async ({ sucursal, clave, grupo, pagina, limite = 200 }) => {
+      const filtro = encodeURIComponent(JSON.stringify({ name: "store_availability", value: sucursal }));
+      const parametros = `key=${clave ?? claveBusqueda()}&num_results_per_page=${limite}&page=${pagina}&pre_filter_expression=${filtro}&filters%5Bgroup_id%5D=${grupo}`;
+      const respuesta = await fetch(`${BFF}/products/offers/todas-las-ofertas?${parametros}`).then((r) => r.json());
+      if (!respuesta.response) throw new Error(respuesta.message ?? "Coto no devolvió ofertas");
+      return {
+        total: respuesta.response.total_num_results,
+        resultados: (respuesta.response.results ?? []).map(({ data }) => data),
+      };
+    },
+
+    pedidos: ({ cantidad, desde }) =>
+      atg("cProfileActor/getPedidosV2", { method: "POST", body: JSON.stringify({ numOrders: cantidad, startIndex: desde }) }),
+
+    detallePedido: async ({ orderId }) => {
+      const respuesta = await atg(`cProfileActor/getPedidosDetalle?orderId=${orderId}`);
+      const detalle = respuesta.datosPedidosOut?.dtoDetallePedidos?.[0];
+      if (!detalle) throw new Error(respuesta.mensajeError ?? "Coto no devolvió el detalle del pedido");
+      return detalle.productos ?? {};
+    },
+
     // Fija la cantidad final del producto en el carrito (0 lo saca)
     fijarCantidad: async ({ plu, cantidad }) => {
       const respuesta = await atg("cCarritoActor/addOrRemoveItemToOrderV2", {

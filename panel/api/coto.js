@@ -73,5 +73,17 @@ export const crearClienteCoto = ({ archivoAjustes, dependencias = {} }) => {
         usar.llamar(page, "buscar", { texto, sucursal: ajustes.sucursal, clave: ajustes.claveBusqueda, limite: 10 }),
       ),
     detalle: (plu) => conPagina(({ page }) => usar.llamar(page, "detalle", { plu })),
+    ofertas: ({ grupo, pagina }) =>
+      conPagina(({ page, ajustes }) =>
+        usar.llamar(page, "ofertas", {
+          sucursal: ajustes.sucursal,
+          clave: ajustes.claveBusqueda,
+          grupo,
+          pagina,
+          limite: 200,
+        }),
+      ),
+    pedidos: () => conPagina(({ page }) => usar.llamar(page, "pedidos", { cantidad: 50, desde: 0 })),
+    detallePedido: (orderId) => conPagina(({ page }) => usar.llamar(page, "detallePedido", { orderId })),
   };
 };

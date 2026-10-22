@@ -5,7 +5,7 @@ import { AJUSTES_POR_DEFECTO } from "../../src/ajustes.js";
 import { esperar } from "../../src/util.js";
 
 const crearFalsos = ({ fallarAlAbrir = 0 } = {}) => {
-  const registro = { aperturas: 0, busquedas: [], alDesconectar: null };
+  const registro = { aperturas: 0, busquedas: [], llamadas: [], alDesconectar: null };
   let fallas = fallarAlAbrir;
   const navegador = {
     on: (evento, avisar) => {
@@ -27,6 +27,10 @@ const crearFalsos = ({ fallarAlAbrir = 0 } = {}) => {
     paginaDeCoto: async () => pagina,
     llamar: async (page, metodo, argumentos) => {
       if (metodo === "estado") return { sesion: true, claveBusqueda: true };
+      registro.llamadas.push({ metodo, argumentos });
+      if (metodo === "ofertas") return { total: 0, resultados: [] };
+      if (metodo === "pedidos") return { codigoError: "0", datosPedidosOut: [] };
+      if (metodo === "detallePedido") return null;
       if (metodo === "detalle") return argumentos.plu === "00566998" ? { plu: argumentos.plu, nombre: "Shampoo", precio: 1, pesable: false } : null;
       registro.busquedas.push(argumentos);
       return [{ plu: "00000001", nombre: argumentos.texto, precio: 10, pesable: false }];
@@ -68,6 +72,18 @@ test("trae el detalle de un PLU o null si Coto no lo conoce", async () => {
   const { coto } = crearFalsos();
   assert.equal((await coto.detalle("00566998")).nombre, "Shampoo");
   assert.equal(await coto.detalle("00000001"), null);
+});
+
+test("pide ofertas, pedidos y detalle con los parámetros de Coto", async () => {
+  const { registro, coto } = crearFalsos();
+  await coto.ofertas({ grupo: "catv00001254", pagina: 2 });
+  await coto.pedidos();
+  await coto.detallePedido("1000000001");
+  assert.deepEqual(registro.llamadas.filter(({ metodo }) => ["ofertas", "pedidos", "detallePedido"].includes(metodo)), [
+    { metodo: "ofertas", argumentos: { sucursal: "090", clave: null, grupo: "catv00001254", pagina: 2, limite: 200 } },
+    { metodo: "pedidos", argumentos: { cantidad: 50, desde: 0 } },
+    { metodo: "detallePedido", argumentos: { orderId: "1000000001" } },
+  ]);
 });
 
 test("si la pestaña de Coto no tiene clave, usa una pestaña propia en vez de navegar la del usuario", async () => {
