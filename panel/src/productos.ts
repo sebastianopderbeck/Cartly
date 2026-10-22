@@ -12,7 +12,7 @@ const CUMPLE_FILTRO: Record<Filtro, (producto: Producto) => boolean> = {
   ignorados: esIgnorado,
 };
 
-const sinTildes = (texto: string) =>
+export const sinTildes = (texto: string) =>
   texto
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
