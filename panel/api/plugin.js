@@ -3,11 +3,17 @@ import { ARCHIVO_AJUSTES, ARCHIVO_PRODUCTOS, CARPETA_DATOS, RAIZ } from "../../s
 import { crearClienteCoto } from "./coto.js";
 import { crearCorridas } from "./corridas.js";
 import { crearApi } from "./index.js";
+import { crearOcupado } from "./ocupado.js";
 
 export const panelApi = () => ({
   name: "coto-panel-api",
   configureServer: (server) => {
-    const corridas = crearCorridas({ raiz: RAIZ, archivoLog: path.join(CARPETA_DATOS, "ultima-corrida.log") });
+    const ocupado = crearOcupado();
+    const corridas = crearCorridas({
+      raiz: RAIZ,
+      archivoLog: path.join(CARPETA_DATOS, "ultima-corrida.log"),
+      ocupado,
+    });
     const coto = crearClienteCoto({ archivoAjustes: ARCHIVO_AJUSTES });
     server.middlewares.use(
       crearApi({
@@ -16,6 +22,7 @@ export const panelApi = () => ({
         carpetaDatos: CARPETA_DATOS,
         corridas,
         coto,
+        ocupado,
       }),
     );
   },

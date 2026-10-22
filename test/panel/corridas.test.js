@@ -123,3 +123,14 @@ test("los eventos arrancan con la corrida completa, así una recarga no pierde n
     await servidor.cerrar();
   }
 });
+
+test("no lanza sugerir ni start mientras se revisan ofertas, login sí", async () => {
+  const archivoLog = path.join(await carpetaTemporal(), "data", "ultima-corrida.log");
+  const ocupado = { motivo: () => "Hay una revisión de ofertas en curso" };
+  const comandos = { sugerir: LARGA, start: LARGA, login: ["-e", ""] };
+  const corridas = crearCorridas({ raiz: process.cwd(), archivoLog, comandos, ocupado });
+  assert.throws(() => corridas.iniciar("sugerir"), { status: 409, message: "Hay una revisión de ofertas en curso" });
+  assert.throws(() => corridas.iniciar("start"), { status: 409 });
+  assert.equal(corridas.iniciar("login").estado, "corriendo");
+  await esperarFin(corridas);
+});

@@ -20,7 +20,13 @@ const anotar = (escribir, archivo, texto) => {
   }
 };
 
-export const crearCorridas = ({ raiz, archivoLog, comandos = COMANDOS, ejecutable = process.execPath }) => {
+export const crearCorridas = ({
+  raiz,
+  archivoLog,
+  comandos = COMANDOS,
+  ejecutable = process.execPath,
+  ocupado = { motivo: () => null },
+}) => {
   const suscriptores = new Set();
   let corrida = null;
   let proceso = null;
@@ -66,6 +72,7 @@ export const crearCorridas = ({ raiz, archivoLog, comandos = COMANDOS, ejecutabl
   const iniciar = (tipo) => {
     if (!Object.hasOwn(comandos, tipo)) throw new ErrorApi(400, `No conozco la corrida "${tipo}"`);
     if (enCurso()) throw new ErrorApi(409, "Ya hay una corrida en curso");
+    if (BLOQUEAN_EDICION.has(tipo) && ocupado.motivo()) throw new ErrorApi(409, ocupado.motivo());
     mkdirSync(path.dirname(archivoLog), { recursive: true });
     anotar(writeFileSync, archivoLog, "");
     cancelando = false;
