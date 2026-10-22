@@ -29,6 +29,12 @@
     "pesable": false,
     "revisar": true
   },
+  "carne vacio": {
+    "plu": "00047980",
+    "nombre": "Vacío Del Centro Estancias Coto X KG",
+    "pesable": true,
+    "revisar": true
+  },
   "cereal nesquik": {
     "plu": "00567781",
     "nombre": "NESQUIK Cereal X 400gr",
@@ -48,6 +54,12 @@
     "plu": "00017700",
     "nombre": "Chuleta De Paleta De Cerdo X KG",
     "pesable": true
+  },
+  "cif antigrasa": {
+    "plu": "00574543",
+    "nombre": "Limpiador Antigrasa Expert CIF 450ml",
+    "pesable": false,
+    "revisar": true
   },
   "coca": {
     "plu": "00470499",
@@ -92,10 +104,22 @@
     "nombre": "Papas Fritas Sabor Huevo Frito Ciudad Del Lago 140g",
     "pesable": false
   },
+  "jamon cocido": {
+    "plu": "00035168",
+    "nombre": "Jamón Cocido Feteado PRIMERA MARCA X Kg",
+    "pesable": true,
+    "revisar": true
+  },
   "jugo de naranja": {
     "plu": "00541132",
     "nombre": "Jugo Cepita del Valle Naranja Tentación 995 Ml",
     "pesable": false
+  },
+  "ketchup": {
+    "plu": "00510039",
+    "nombre": "Ketchup HELLMANNS Regular 500 G",
+    "pesable": false,
+    "revisar": true
   },
   "lavandina en gel": {
     "plu": "00522574",
@@ -175,6 +199,24 @@
     "pesable": false,
     "revisar": true
   },
+  "provenzal": {
+    "plu": "00525140",
+    "nombre": "Provenzal Alicante Sob 50 Grm",
+    "pesable": false,
+    "revisar": true
+  },
+  "queso enhebras": {
+    "plu": "00493127",
+    "nombre": "Cuatro Quesos Light En Hebras La Serenisima 130gr",
+    "pesable": false,
+    "revisar": true
+  },
+  "queso rallado": {
+    "plu": "00014059",
+    "nombre": "Queso Rallado LA PAULINA 150g",
+    "pesable": false,
+    "revisar": true
+  },
   "rhodesia": {
     "plu": "00140299",
     "nombre": "Galletitas Dulces Rhodesia 22g",
@@ -224,6 +266,12 @@
     "plu": "00550461",
     "nombre": "Suavizante Para Ropa Concentrado Cuidado Escencial Comfort 1 Ltr",
     "pesable": false
+  },
+  "vino santa julia": {
+    "plu": "00570447",
+    "nombre": "Vino Chenin Dulce Santa Julia 750ml",
+    "pesable": false,
+    "revisar": true
   },
   "yerba playadito": {
     "plu": "00502007",
