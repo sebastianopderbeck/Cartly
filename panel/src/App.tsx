@@ -8,17 +8,24 @@ import { NOMBRE_CORRIDA } from "./etiquetas";
 import { armarHash, type Pestana, useNavegacion } from "./navegacion";
 import Ajustes from "./paginas/Ajustes/Ajustes";
 import Corridas from "./paginas/Corridas/Corridas";
+import Ofertas from "./paginas/Ofertas/Ofertas";
 import Productos from "./paginas/Productos/Productos";
 import { contarPorFiltro } from "./productos";
 import styles from "./App.module.css";
 
 const PESTANAS: { id: Pestana; etiqueta: string }[] = [
   { id: "productos", etiqueta: "Productos" },
+  { id: "ofertas", etiqueta: "Ofertas" },
   { id: "ajustes", etiqueta: "Ajustes" },
   { id: "corridas", etiqueta: "Corridas" },
 ];
 
-const PAGINAS: Record<Pestana, ComponentType> = { productos: Productos, ajustes: Ajustes, corridas: Corridas };
+const PAGINAS: Record<Pestana, ComponentType> = {
+  productos: Productos,
+  ofertas: Ofertas,
+  ajustes: Ajustes,
+  corridas: Corridas,
+};
 
 const Panel = () => {
   const { pestana } = useNavegacion();

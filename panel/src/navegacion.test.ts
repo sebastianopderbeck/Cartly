@@ -6,6 +6,7 @@ describe("navegación por hash", () => {
     const { pestana, parametros } = leerHash("#/productos?editar=jugo%20de%20naranja");
     expect(pestana).toBe("productos");
     expect(parametros.get("editar")).toBe("jugo de naranja");
+    expect(leerHash("#/ofertas?categoria=catv00001254").pestana).toBe("ofertas");
   });
 
   it("vuelve a productos si el hash no es conocido", () => {
