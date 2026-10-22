@@ -29,9 +29,14 @@ Para probarlo de punta a punta: `npm start` llena el carrito con tu lista actual
 npm run panel
 ```
 
-Abre en el navegador un panel que solo escucha en tu Mac (`127.0.0.1`) con tres pestañas:
+Abre en el navegador un panel que solo escucha en tu Mac (`127.0.0.1`) con cuatro pestañas:
 
 - **Productos**: los que dicen REVISAR primero. Con `✓` los das por buenos. Con **Editar** cambiás el producto, buscándolo en Coto o pegando el link o el PLU, la cantidad por defecto, si es pesable o si se ignora.
+- **Ofertas**: al abrirla revisa sola únicamente si nunca se revisó o si lo guardado es de otro día (o de otra sucursal); si no, muestra lo guardado. Muestra las ofertas de super de tu sucursal por categoría, con sus cantidades y un resumen con la sucursal.
+  - **★ Lo tuyo** junta lo que ya compraste, de `productos.json` y de tus pedidos de Coto, y los ordena por veces comprado.
+  - **+ Lista** crea el recordatorio con la cantidad de la promo (2X1 queda `x2`) y guarda el producto exacto en `productos.json`. Una oferta ya cargada figura como "✓ En la lista".
+  - Para leer tus pedidos hace falta haber iniciado sesión con contraseña (Corridas → Iniciar sesión).
+  - Mientras se revisan ofertas no se puede lanzar Sugerir ni Llenar carrito.
 - **Ajustes**: lista de Recordatorios, sucursal, Chrome y tiempos. Se guardan en `ajustes.json` y se aplican en la próxima corrida.
 - **Corridas**: Sugerir, Llenar carrito e Iniciar sesión, con el log en vivo y el último reporte. Desde el reporte, **Revisar** te lleva al producto.
 
@@ -112,10 +117,17 @@ src/ajustes.js       valores por defecto, validación y lectura de ajustes.json
 src/constantes.js    rutas de archivos, URLs y perfil de Chrome
 src/lista.js         parseo de la lista y cantidades
 src/productos.js     mapeo, elección de resultados y cantidades
+src/ofertas.js       ofertas de Coto por categoría y etiquetas
+src/historial.js     pedidos de Coto y conteo de compras
+src/agregarOferta.js recordatorio y producto guardado al tocar + Lista
 src/coto.js          API de Coto (corre dentro de la página)
 src/navegador.js     abre Chrome y se conecta por CDP
 src/recordatorios.js Recordatorios, stdin y notificaciones
 src/reporte.js       resumen de cada corrida
+data/ofertas.json    ofertas revisadas (lo genera el panel)
+data/historial-coto.json pedidos de Coto (lo genera el panel)
 panel/api/           API del panel (montada en Vite)
+panel/api/ofertas.js vista de Ofertas y rutas de Ofertas
+panel/api/ocupado.js bloquea Sugerir y Llenar carrito mientras se revisan ofertas
 panel/src/           front del panel (React + TypeScript)
 ```
