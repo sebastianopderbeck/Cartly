@@ -120,3 +120,37 @@ test("si la pestaña de Coto no tiene clave, usa una pestaña propia en vez de n
   assert.deepEqual(navegaciones, ["propia"]);
   assert.equal(pestanasNuevas, 1);
 });
+
+test("seis pedidos de ofertas simultáneos sin pestaña de Coto abren una sola pestaña", async () => {
+  const pestanas = [];
+  const contexto = {
+    pages: () => pestanas,
+    newPage: async () => {
+      await esperar(10);
+      let direccion = "about:blank";
+      const pestana = {
+        url: () => direccion,
+        goto: async (url) => {
+          direccion = url;
+        },
+        isClosed: () => false,
+      };
+      pestanas.push(pestana);
+      return pestana;
+    },
+  };
+  const coto = crearClienteCoto({
+    archivoAjustes: "no-se-usa.json",
+    dependencias: {
+      leerAjustes: async () => ({ ...AJUSTES_POR_DEFECTO }),
+      abrirChrome: async () => undefined,
+      conectarNavegador: async () => ({ on: () => undefined, contexts: () => [contexto] }),
+      llamar: async (page, metodo) =>
+        metodo === "estado" ? { sesion: true, claveBusqueda: true } : { total: 0, resultados: [] },
+    },
+  });
+  const grupos = ["a", "b", "c", "d", "e", "f"];
+  await Promise.all(grupos.map((grupo) => coto.ofertas({ grupo, pagina: 1 })));
+  await coto.ofertas({ grupo: "a", pagina: 2 });
+  assert.equal(pestanas.length, 1);
+});

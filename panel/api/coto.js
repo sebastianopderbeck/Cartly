@@ -11,6 +11,7 @@ export const crearClienteCoto = ({ archivoAjustes, dependencias = {} }) => {
   const usar = { ...DEPENDENCIAS, ...dependencias };
   let conexion = null;
   let paginaPropia = null;
+  let preparando = null;
 
   const conectarChrome = async (chrome) => {
     await usar.abrirChrome(chrome, URL_INICIO);
@@ -59,9 +60,16 @@ export const crearClienteCoto = ({ archivoAjustes, dependencias = {} }) => {
     throw new ErrorApi(502, "No pude leer la clave de búsqueda de Coto. Probá de nuevo en unos segundos.");
   };
 
+  const prepararCompartida = () => {
+    preparando ??= prepararPagina().finally(() => {
+      preparando = null;
+    });
+    return preparando;
+  };
+
   const conPagina = async (accion) => {
     try {
-      return await accion(await prepararPagina());
+      return await accion(await prepararCompartida());
     } catch (error) {
       throw error instanceof ErrorApi ? error : new ErrorApi(502, `No pude hablar con Coto: ${error.message}`);
     }
