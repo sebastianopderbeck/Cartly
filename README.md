@@ -263,3 +263,7 @@ npm run tipos
 - If the Coto session expired, you get a notification and the script waits 5 minutes (`esperaLoginMinutos`) for you to sign in in that window.
 - It never confirms the purchase: the last click is yours.
 - The panel has no authentication. It only listens on `127.0.0.1` and rejects write requests that do not come from the panel itself as JSON.
+
+## License
+
+Released under the [MIT License](LICENSE).
