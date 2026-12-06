@@ -1,48 +1,164 @@
-# cartly
+# Cartly
 
-Todos los lunes a la mañana lee tu lista **Compras** de Recordatorios, carga esos productos en el carrito de Coto Digital y te deja Chrome abierto en el carrito. El pago lo hacés vos.
+Every Monday morning, Cartly reads your **Compras** list in macOS Reminders, loads those products into your Coto Digital cart and leaves Chrome open on the cart. You do the paying.
 
-## Cómo funciona
+## Overview
 
-1. Lee los recordatorios pendientes de la lista (por ejemplo `Leche x2`, `Banana x 1,5`, `Yerba Playadito`).
-2. Busca cada uno en `productos.json`. Si no está, lo busca en Coto, elige el resultado más parecido y lo guarda en `productos.json` con `"revisar": true`.
-3. Abre un Chrome con un perfil propio, logueado en Coto, y carga el carrito con la API del sitio (la misma que usa el botón "Agregar").
-4. Tilda en Recordatorios los productos que quedaron cargados en el carrito. Los ignorados, los no encontrados y los que dieron error quedan sin tildar. `npm run sugerir` no tilda nada.
-5. Deja Chrome en `coto.com.ar/carrito`, te manda una notificación con el resumen y guarda el detalle en `data/ultimo-reporte.json`.
+[Coto Digital](https://www.coto.com.ar/) is the online store of Coto, an Argentine supermarket chain. Cartly is a personal automation for macOS: it turns the free-text items on a Reminders list (`Leche x2`, `Banana x 1,5`) into Coto products, fills the cart through the site's own API from a dedicated Chrome profile, ticks off what it loaded, and stops before checkout. A local web panel lets you review product mappings, browse current offers, change settings and launch runs.
 
-## Instalación (una sola vez)
+The code, file names, npm scripts and UI are in Spanish. This README keeps every identifier, command, file name and label verbatim, so you can type or find them as written, and explains them in English.
 
-```sh
-cd ~/WebstormProjects/sopderbeck/cartly
-npm install
-npm run login      # abre el Chrome de compras: iniciá sesión en Coto ahí
-npm run sugerir    # lee tu lista real y completa productos.json SIN tocar el carrito
+## How it works
+
+1. Reads the pending (not completed) reminders from the list, for example `Leche x2`, `Banana x 1,5`, `Yerba Playadito`. The list is **Compras** by default (setting `listaRecordatorios`). With `--archivo` or `--stdin` it reads the list from a file or from standard input instead.
+2. Splits each line into a key and a quantity (see [Writing the list](#writing-the-list)).
+3. Looks up each key in `productos.json`. If it is not there, it searches Coto (the first 5 results available at your branch), picks the result that shares the most words with what you wrote (the first one on a tie) and, when `guardarNuevos` is on (the default), saves it to `productos.json` with `"revisar": true` so you can review it.
+4. Opens Chrome with its own profile, signed in to Coto, and fills the cart with the site's API (the same one the "Agregar" button uses). Quantities are set, not added, and lines that point to the same product are combined.
+5. Ticks (marks as completed) in Reminders the items that made it into the cart. Ignored items, items not found and items that failed stay unticked. `npm run sugerir` ticks nothing.
+6. Leaves Chrome on `coto.com.ar/carrito` (dry runs skip this), sends a macOS notification titled `Compra de Coto` with the summary, prints the report with the cart total and saves the details to `data/ultimo-reporte.json`.
+
+If there is no Coto session, it sends a notification and waits `esperaLoginMinutos` (5 by default) for you to sign in in that Chrome window; after that it fails and asks you to run `npm run login`. Any error ends with a "No pude armar el carrito: ..." notification. Chrome stays open after the script exits.
+
+Each list line ends up with one of these statuses in the report (also shown under Runs in the panel):
+
+| Status | Meaning |
+|---|---|
+| `OK` | Found in `productos.json` and loaded |
+| `NUEVO` | Not in `productos.json`; found by search, loaded and flagged for review |
+| `NO ENCONTRADO` | Not in `productos.json` and the search returned nothing |
+| `IGNORADO` | Marked `"ignorar": true` in `productos.json`, skipped |
+| `ERROR` | Coto rejected the cart update; the message is shown next to it |
+
+## Features
+
+- Reads the shopping list from Reminders, a text file or standard input.
+- Free-text quantities (`x4`, `2 Leche`, `x 1,5` kg) that ignore package sizes such as `500 g` or `2,25 L`.
+- Remembers which Coto product each list item maps to, and maps new items automatically with a review flag.
+- Idempotent cart filling: running it twice leaves the same cart.
+- Dry runs (`sugerir`, `probar`) that map products without touching the cart or ticking reminders.
+- Ticks off loaded reminders and reports what happened by notification, console and JSON file.
+- Local panel to review mappings, browse supermarket offers at your branch, add offers to the list in one click, edit settings and launch runs with a live log.
+- Unattended Monday runs with `pmset` and a Shortcuts automation.
+
+## Tech stack
+
+- Node.js 22 or later, ES modules.
+- [`playwright-core`](https://playwright.dev/) to drive your installed Chrome over the Chrome DevTools Protocol. No browser is downloaded.
+- JavaScript for Automation (JXA) through `osascript` to read, tick and add reminders and to show notifications.
+- Panel: a Vite dev server with a custom plugin that mounts the panel API as middleware, a React 19 + TypeScript front end, CSS Modules with `clsx`, and Server-Sent Events for the live run log.
+- Tests: `node:test` for the Node code, Vitest with Testing Library and jsdom for the panel front end.
+
+## Project structure
+
+```text
+.
+├── ajustes.json            editable settings (list, branch, Chrome, timings)
+├── config.js               builds the runtime config from ajustes.json and src/constantes.js
+├── productos.json          list key -> Coto product
+├── package.json            npm scripts and dependencies
+├── vite.config.js          panel dev server: root panel/, 127.0.0.1, API plugin
+├── vitest.config.js        Vitest setup for the panel front end (jsdom)
+├── data/                   generated at runtime, git-ignored
+│   ├── ultimo-reporte.json     report of the last run
+│   ├── ultima-corrida.log      log of the last run (scripts/correr.sh or the panel)
+│   ├── lista.txt               list received on stdin by scripts/correr.sh
+│   ├── ofertas.json            reviewed offers (written by the panel)
+│   └── historial-coto.json     Coto order history (written by the panel)
+├── docs/superpowers/       design specs and implementation plans (in Spanish)
+├── ejemplos/lista.txt      sample list used by npm run probar
+├── panel/                  local panel
+│   ├── index.html              page entry
+│   ├── tsconfig.json           TypeScript config used by npm run tipos
+│   ├── api/                    panel API, mounted in Vite (plugin.js)
+│   │   ├── corridas.js             starts Sugerir, Llenar carrito and Iniciar sesión and streams the log
+│   │   ├── coto.js                 shared connection to the shopping Chrome for searches and offers
+│   │   ├── ofertas.js              Ofertas view and routes
+│   │   ├── ocupado.js              blocks Sugerir and Llenar carrito while offers are being reviewed
+│   │   └── ...                     productos, ajustes, reporte, busqueda, plu, routing and HTTP helpers
+│   └── src/                    front end (React + TypeScript): paginas/, componentes/, hooks/, contexto/
+├── scripts/correr.sh       entry point for Shortcuts or manual runs
+├── src/                    command line and core logic
+│   ├── index.js                orchestration
+│   ├── login.js                opens the shopping Chrome to sign in
+│   ├── ajustes.js              defaults, validation and reading/writing of ajustes.json
+│   ├── constantes.js           file paths, URLs and Chrome profile
+│   ├── lista.js                list parsing and quantities
+│   ├── productos.js            mapping, result picking, quantities and safe writes to productos.json
+│   ├── ofertas.js              Coto offers by category, labels and promo quantities
+│   ├── historial.js            Coto orders and purchase counts
+│   ├── agregarOferta.js        reminder text and saved product when you click + Lista
+│   ├── coto.js                 unofficial Coto API (runs inside the page)
+│   ├── navegador.js            opens Chrome and connects over CDP
+│   ├── recordatorios.js        Reminders, stdin and notifications
+│   ├── reporte.js              summary of each run
+│   └── util.js                 sequential runs, retries and atomic JSON writes
+└── test/                   node:test suites for src/ and panel/api/, with Coto fixtures
 ```
 
-Después de `npm run sugerir`, abrí el panel (`npm run panel`) y revisá los productos marcados REVISAR. También podés editar `productos.json` a mano: si alguno no es el que comprás, cambiá el `plu` (es el número de la URL o de la foto del producto en Coto, con ceros adelante hasta 8 dígitos) y borrá `"revisar"`.
+## Requirements
 
-Para probarlo de punta a punta: `npm start` llena el carrito con tu lista actual.
+- macOS with the Reminders app. Cartly uses `osascript`, `open` and macOS notifications. The scheduled run uses `pmset` and a Shortcuts automation (macOS Tahoe).
+- Node.js 22 or later.
+- Google Chrome, or another Chromium-based browser set in `appChrome`.
+- A Coto Digital account.
 
-## Panel
+## Installation
+
+Do this once:
+
+```sh
+git clone <repo-url> Cartly
+cd Cartly
+npm install
+npm run login      # opens the shopping Chrome: sign in to Coto there
+npm run sugerir    # reads your real list and fills in productos.json WITHOUT touching the cart
+```
+
+If your list is not called **Compras** or your branch is not `090`, change them first in `ajustes.json` or in the panel's Settings tab (see [Configuration](#configuration)).
+
+After `npm run sugerir`, open the panel (`npm run panel`) and review the products marked `REVISAR`. You can also edit `productos.json` by hand: if a product is not the one you buy, change its `plu` (the number in the product's URL or image on Coto, padded with leading zeros to 8 digits) and remove `"revisar"`.
+
+To try it end to end, `npm start` fills the cart with your current list.
+
+## Usage
+
+### Writing the list
+
+Write one product per reminder. Quantities go as `Yogur x4`, `x4 Yogur`, `2 Leche` or `Banana x 1,5` (kg). Sizes such as `Coca Cola x 2,25 L` or `Yerba 500 g` are not taken as quantities. Leading bullets (`-`, `*`, `•`, `·`) are ignored.
+
+The quantity is **set**, not added: if you run the script twice, the cart ends up the same. Whatever was already in the cart and is not on the list is left alone. When a line has no quantity, the product's `cantidad` from `productos.json` is used, or 1.
+
+### The panel
 
 ```sh
 npm run panel
 ```
 
-Abre en el navegador un panel que solo escucha en tu Mac (`127.0.0.1`) con cuatro pestañas:
+Starts a local server that only listens on your Mac (`127.0.0.1`) and opens the panel, titled **Compras Coto**, in your browser. It has four tabs.
 
-- **Productos**: los que dicen REVISAR primero. Con `✓` los das por buenos. Con **Editar** cambiás el producto, buscándolo en Coto o pegando el link o el PLU, la cantidad por defecto, si es pesable o si se ignora.
-- **Ofertas**: al abrirla revisa sola únicamente si nunca se revisó o si lo guardado es de otro día (o de otra sucursal); si no, muestra lo guardado. Muestra las ofertas de super de tu sucursal por categoría, con sus cantidades y un resumen con la sucursal.
-  - **★ Lo tuyo** junta lo que ya compraste, de `productos.json` y de tus pedidos de Coto, y los ordena por veces comprado.
-  - **+ Lista** crea el recordatorio con la cantidad de la promo (2X1 queda `x2`) y guarda el producto exacto en `productos.json`. Una oferta ya cargada figura como "✓ En la lista".
-  - Para leer tus pedidos hace falta haber iniciado sesión con contraseña (Corridas → Iniciar sesión).
-  - Mientras se revisan ofertas no se puede lanzar Sugerir ni Llenar carrito.
-- **Ajustes**: lista de Recordatorios, sucursal, Chrome y tiempos. Se guardan en `ajustes.json` y se aplican en la próxima corrida.
-- **Corridas**: Sugerir, Llenar carrito e Iniciar sesión, con el log en vivo y el último reporte. Desde el reporte, **Revisar** te lleva al producto.
+**Products** (`Productos`) lists `productos.json`.
 
-Para buscar en Coto usa el Chrome de compras: si está cerrado, lo abre. Nunca navega tu pestaña de Coto (por ejemplo la del carrito): si esa pestaña no le sirve para buscar, abre una pestaña propia y la reutiliza. Mientras corre Sugerir o Llenar carrito no se pueden editar productos.
+- The tab badge counts the products to review. When there are any, the tab opens on the `Para revisar` (to review) filter; `Todos` (all) and `Ignorados` (ignored) show the rest, and the search box filters by key, name or PLU.
+- `✓` accepts a flagged product as it is.
+- **Editar** (edit) changes a product: pick it by searching Coto (`Buscar en Coto`) or by pasting its link or PLU (`PLU o link`), and set the default quantity (`Cantidad por defecto`), whether it is sold by the kilo (`Se vende por kilo`) or whether to skip it (`Ignorar: no lo compro en Coto`). Saving clears the review flag. **Borrar** deletes the entry.
+- **Agregar** (add) creates a mapping for a new key by hand.
 
-## productos.json
+**Offers** (`Ofertas`) shows the supermarket offers at your branch.
+
+- When you open it, it fetches offers on its own only if they were never fetched or if what is saved is from another day (or another branch); otherwise it shows the saved ones. **Revisar ofertas** fetches them again.
+- Offers are grouped by category (Frescos, Perfumería, Bebidas, Limpieza, Almacén, Congelados) and subcategory, with counts, a search box and a summary line with the branch and when they were fetched.
+- `★ Lo tuyo` (yours) gathers the offers on things you already buy, from `productos.json` and from your Coto orders, sorted by how many times you bought them. Inside each category they also come first, marked `En tus productos` or `Comprado N veces`.
+- `+ Lista` creates the reminder with the quantity the promo needs (a 2X1 becomes `x2`) and saves that exact product in `productos.json`, so the next run loads it instead of searching. An offer that is already on the list shows `✓ En la lista`.
+- Reading your orders requires a session started with your password: Runs → Sign in (`Corridas → Iniciar sesión`). A session restored from cookies is not enough; the tab tells you when the history is missing.
+- While offers are being reviewed, Sugerir and Llenar carrito cannot be started.
+
+**Settings** (`Ajustes`) edits the Reminders list, the branch, Chrome and timings. They are saved to `ajustes.json`, validated, and apply from the next run.
+
+**Runs** (`Corridas`) launches **Sugerir** (dry run), **Llenar carrito** (fill cart, asks for confirmation first) and **Iniciar sesión** (sign in), one at a time, with a live log (**Cancelar** stops a running run) and the last report. From the report, **Revisar** (review) on a `NUEVO`, `NO ENCONTRADO` or `ERROR` line takes you to that product. The log is also written to `data/ultima-corrida.log`.
+
+To search Coto, the panel uses the shopping Chrome and opens it if it is closed. It never navigates your Coto tab (the cart tab, for example): if that tab cannot be used to search, it opens a tab of its own and reuses it. While Sugerir or Llenar carrito is running, products cannot be edited and offers cannot be reviewed or added to the list.
+
+### productos.json
 
 ```json
 {
@@ -52,82 +168,98 @@ Para buscar en Coto usa el Chrome de compras: si está cerrado, lo abre. Nunca n
 }
 ```
 
-- La clave es lo que escribís en el recordatorio, en minúsculas y sin tildes.
-- `cantidad`: la que se usa si el recordatorio no dice otra.
-- `pesable`: se vende por kilo, de a 250 g.
-- `ignorar`: lo saltea (cosas de la lista que no comprás en Coto).
+- The key is what you write in the reminder, without the quantity, in lowercase and without accents.
+- `plu`: Coto's product number, 8 digits with leading zeros.
+- `nombre`: the product name on Coto, for display.
+- `cantidad`: the quantity used when the reminder does not give one.
+- `pesable`: sold by the kilo, in 250 g steps. Quantities are rounded to 0.25 kg; other products are rounded to whole units.
+- `ignorar`: skips it (things on the list you do not buy at Coto).
+- `revisar`: added to products found by search; remove it once you have checked the product.
 
-Las cantidades en la lista se escriben `Yogur x4`, `x4 Yogur`, `2 Leche` o `Banana x 1,5` (kg). Los tamaños como `Coca Cola x 2,25 L` o `Yerba 500 g` no se toman como cantidad.
+The file is kept sorted by key and written atomically.
 
-La cantidad se **fija**, no se suma: si corrés el script dos veces, el carrito queda igual. Lo que ya tenías en el carrito y no está en la lista no se toca.
+### Command line
 
-## Programarlo para los lunes
+The npm scripts wrap `node src/index.js`, which accepts:
 
-### 1. Que la Mac se despierte sola
+| Option | Effect |
+|---|---|
+| (none) | Reads the Reminders list set in `listaRecordatorios` |
+| `--archivo <file>` | Reads the list from a text file, one item per line |
+| `--stdin` | Reads the list from standard input |
+| `--simular` | Dry run: maps products but does not touch the cart or tick reminders |
+
+A dry run still opens Chrome, searches Coto for unmapped items, saves them to `productos.json` (if `guardarNuevos` is on) and writes `data/ultimo-reporte.json`. Ticking always works on the Reminders list from the settings, whatever the source of the list.
+
+## Scheduling it for Mondays
+
+### 1. Wake the Mac on its own
 
 ```sh
 sudo pmset repeat wakeorpoweron M 07:55:00
 ```
 
-### 2. Automatización en Atajos (macOS Tahoe)
+### 2. Shortcuts automation (macOS Tahoe)
 
-1. Abrí **Atajos → Automatización → Nueva automatización → Hora del día**: 8:00, semanal, lunes. Elegí **Ejecutar inmediatamente**.
-2. Agregá **Buscar recordatorios**, con el filtro *Lista es Compras* y *Está completado es No*.
-3. Agregá **Ejecutar script de shell**: shell `zsh`, entrada `Recordatorios`, pasar entrada `a stdin`, y como script:
+Labels are shown in English with the Spanish macOS label in parentheses.
+
+1. Open **Shortcuts → Automation → New Automation → Time of Day** (`Atajos → Automatización → Nueva automatización → Hora del día`): 8:00, weekly, Monday. Choose **Run Immediately** (`Ejecutar inmediatamente`).
+2. Add **Find Reminders** (`Buscar recordatorios`), filtered to the **Compras** list and not completed (`Lista es Compras`, `Está completado es No`).
+3. Add **Run Shell Script** (`Ejecutar script de shell`): shell `zsh`, input the Reminders from the previous step (`Recordatorios`), pass input `to stdin` (`a stdin`), and this script, using the path of your clone:
 
    ```sh
-   ~/WebstormProjects/sopderbeck/cartly/scripts/correr.sh
+   /path/to/Cartly/scripts/correr.sh
    ```
 
-Si preferís que el script lea Recordatorios solo, alcanza con el paso 3 sin entrada. La primera vez macOS te pide permiso para acceder a Recordatorios.
+If you would rather have the script read Reminders itself, step 3 without input is enough. The first time, macOS asks for permission to access Reminders.
 
-## Comandos
+`scripts/correr.sh` loads `nvm` if it is installed and adds the Homebrew paths, because Shortcuts runs with a minimal `PATH`. If it receives the list on stdin it saves it to `data/lista.txt` and runs `node src/index.js --archivo data/lista.txt`; otherwise it reads Reminders directly. Extra arguments are passed through (for example `scripts/correr.sh --simular`), and the output is copied to `data/ultima-corrida.log`.
 
-| Comando | Qué hace |
+## Commands
+
+| Command | What it does |
 |---|---|
-| `npm start` | Lee Recordatorios, llena el carrito y tilda lo que cargó |
-| `npm run sugerir` | Lee Recordatorios y completa `productos.json`, sin tocar el carrito |
-| `npm run probar` | Igual que sugerir, pero con `ejemplos/lista.txt` |
-| `npm run login` | Abre el Chrome de compras para iniciar sesión |
-| `npm run panel` | Abre el panel de configuración en el navegador |
-| `npm run tipos` | Revisa los tipos del front del panel |
-| `npm test` | Tests de lo que no depende del navegador (Node y front del panel) |
-| `node src/index.js --archivo lista.txt` | Usa una lista desde un archivo |
+| `npm start` | Reads Reminders, fills the cart and ticks what it loaded |
+| `npm run sugerir` | Reads Reminders and fills in `productos.json` without touching the cart |
+| `npm run probar` | Same as `sugerir`, but with `ejemplos/lista.txt` |
+| `npm run login` | Opens the shopping Chrome to sign in |
+| `npm run panel` | Opens the configuration panel in the browser |
+| `npm run tipos` | Type-checks the panel front end (`tsc -p panel`) |
+| `npm test` | Tests for everything that does not depend on the browser (Node and the panel front end) |
+| `node src/index.js --archivo lista.txt` | Uses a list from a file |
+| `node src/index.js --stdin` | Reads the list from standard input |
+| `scripts/correr.sh` | Shortcuts entry point; also works by hand |
 
-## Configuración
+## Configuration
 
-En `ajustes.json`, o desde la pestaña Ajustes del panel: nombre de la lista de Recordatorios, sucursal de Coto (`090`), app y puerto de Chrome, cuánto espera a que te loguees si la sesión se venció, la pausa entre productos y si guarda los productos nuevos. Si falta el archivo se usan esos valores por defecto.
+Settings live in `ajustes.json` and can also be edited from the panel's Settings tab (`Ajustes`). Missing keys, or a missing file, fall back to the defaults below. The panel validates values when saving; hand edits are read as they are.
 
-## A tener en cuenta
+| Key | Default | Panel label | Meaning |
+|---|---|---|---|
+| `listaRecordatorios` | `"Compras"` | `Lista` | Reminders list to read, tick and add offers to |
+| `sucursal` | `"090"` | `Sucursal` | Coto branch (3 digits) that Coto Digital uses for your delivery address; filters searches and offers |
+| `claveBusqueda` | `null` | `Clave de búsqueda` | Fallback for the site's search key, which is normally read from the page. Leave it empty |
+| `appChrome` | `"Google Chrome"` | `App` | Name of the Chrome app to open |
+| `puertoChrome` | `9333` | `Puerto` | Remote debugging port of the shopping Chrome (1024 to 65535) |
+| `esperaLoginMinutos` | `5` | `Espera de login (minutos)` | How long to wait for you to sign in if the session expired |
+| `pausaEntreProductosMs` | `300` | `Pausa entre productos (ms)` | Pause between products when filling the cart |
+| `guardarNuevos` | `true` | `Guardar productos nuevos` | Save products found by search to `productos.json`, flagged for review |
 
-- Usa la API interna de Coto Digital, que no es pública: si Coto cambia el sitio, puede dejar de andar.
-- El Chrome de compras usa un perfil aparte (`~/Library/Application Support/cartly/chrome`) con un puerto de depuración local (9333) mientras está abierto. No guardes ahí otras cuentas.
-- Si la sesión de Coto se venció, te llega una notificación y el script espera 5 minutos a que te loguees en esa ventana.
-- Nunca confirma la compra: el último click es tuyo.
+`config.js` combines these settings with the fixed values in `src/constantes.js`: the paths of `ajustes.json`, `productos.json` and `data/`, the Coto URLs and the Chrome profile folder.
 
-## Estructura
+## Testing
 
+```sh
+npm test
+npm run tipos
 ```
-ajustes.json         ajustes editables (lista, sucursal, Chrome, tiempos)
-config.js            arma la configuración a partir de ajustes.json
-productos.json       lista -> producto de Coto
-scripts/correr.sh    entrada para Atajos
-src/index.js         orquestación
-src/ajustes.js       valores por defecto, validación y lectura de ajustes.json
-src/constantes.js    rutas de archivos, URLs y perfil de Chrome
-src/lista.js         parseo de la lista y cantidades
-src/productos.js     mapeo, elección de resultados y cantidades
-src/ofertas.js       ofertas de Coto por categoría y etiquetas
-src/historial.js     pedidos de Coto y conteo de compras
-src/agregarOferta.js recordatorio y producto guardado al tocar + Lista
-src/coto.js          API de Coto (corre dentro de la página)
-src/navegador.js     abre Chrome y se conecta por CDP
-src/recordatorios.js Recordatorios, stdin y notificaciones
-src/reporte.js       resumen de cada corrida
-data/ofertas.json    ofertas revisadas (lo genera el panel)
-data/historial-coto.json pedidos de Coto (lo genera el panel)
-panel/api/           API del panel (montada en Vite)
-panel/api/ofertas.js vista de Ofertas y rutas de Ofertas
-panel/api/ocupado.js bloquea Sugerir y Llenar carrito mientras se revisan ofertas
-panel/src/           front del panel (React + TypeScript)
-```
+
+`npm test` runs `node --test` over `test/**/*.test.js` (list parsing, mapping, reports, offers, order history, Coto API calls with a mocked `fetch`, and the panel API against a local test server) and then Vitest over `panel/src/**/*.test.{ts,tsx}` (front-end helpers and components in jsdom). Neither needs Chrome, Reminders or a Coto account; Coto responses come from `test/fixtures/`. `npm run tipos` type-checks the panel.
+
+## Caveats
+
+- It uses Coto Digital's internal API, which is not public: if Coto changes the site, it may stop working.
+- The shopping Chrome uses a separate profile (`~/Library/Application Support/cartly/chrome`) with a local debugging port (9333 by default) while it is open. Do not keep other accounts there.
+- If the Coto session expired, you get a notification and the script waits 5 minutes (`esperaLoginMinutos`) for you to sign in in that window.
+- It never confirms the purchase: the last click is yours.
+- The panel has no authentication. It only listens on `127.0.0.1` and rejects write requests that do not come from the panel itself as JSON.
