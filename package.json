@@ -11,10 +11,10 @@
     "probar": "node src/index.js --archivo ejemplos/lista.txt --simular",
     "panel": "vite --open",
     "tipos": "tsc -p panel",
-    "test": "node --test && vitest run"
+    "test": "node --test 'test/**/*.test.js' && vitest run"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "playwright-core": "^1.63.0"
