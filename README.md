@@ -2,6 +2,8 @@
 
 Every Monday morning, Cartly reads your **Compras** list in macOS Reminders, loads those products into your Coto Digital cart and leaves Chrome open on the cart. You do the paying.
 
+![Cartly panel with sample data](docs/screenshot.png)
+
 ## Overview
 
 [Coto Digital](https://www.coto.com.ar/) is the online store of Coto, an Argentine supermarket chain. Cartly is a personal automation for macOS: it turns the free-text items on a Reminders list (`Leche x2`, `Banana x 1,5`) into Coto products, fills the cart through the site's own API from a dedicated Chrome profile, ticks off what it loaded, and stops before checkout. A local web panel lets you review product mappings, browse current offers, change settings and launch runs.
