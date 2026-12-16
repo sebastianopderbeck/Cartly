@@ -9,3 +9,4 @@ export const CARPETA_DATOS = path.join(RAIZ, "data");
 export const URL_INICIO = "https://www.coto.com.ar/";
 export const URL_CARRITO = "https://www.coto.com.ar/carrito";
 export const PERFIL_CHROME = path.join(os.homedir(), "Library", "Application Support", "cartly", "chrome");
+export const PUERTO_PANEL = 5273;
