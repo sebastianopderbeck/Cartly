@@ -2,9 +2,7 @@
 # Punto de entrada para el Atajo de los lunes (o para correrlo a mano).
 # Si recibe la lista por la entrada estándar la usa; si no, lee Recordatorios directamente.
 DIR="${0:A:h:h}"
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh" >/dev/null 2>&1
-export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+source "$DIR/scripts/entorno.sh"
 
 cd "$DIR" || exit 1
 mkdir -p data
