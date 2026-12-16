@@ -10,6 +10,7 @@
     "sugerir": "node src/index.js --simular",
     "probar": "node src/index.js --archivo ejemplos/lista.txt --simular",
     "panel": "vite --open",
+    "acceso-directo": "node src/instalarServidor.js && zsh scripts/crear-acceso-directo.sh",
     "tipos": "tsc -p panel",
     "test": "node --test 'test/**/*.test.js' && vitest run"
   },
