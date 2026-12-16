@@ -40,6 +40,7 @@ Each list line ends up with one of these statuses in the report (also shown unde
 - Dry runs (`sugerir`, `probar`) that map products without touching the cart or ticking reminders.
 - Ticks off loaded reminders and reports what happened by notification, console and JSON file.
 - Local panel to review mappings, browse supermarket offers at your branch, add offers to the list in one click, edit settings and launch runs with a live log.
+- A `Cartly.app` desktop shortcut that opens the panel with a double-click, starting it in the background if it is not running.
 - Unattended Monday runs with `pmset` and a Shortcuts automation.
 
 ## Tech stack
@@ -58,11 +59,12 @@ Each list line ends up with one of these statuses in the report (also shown unde
 ├── config.js               builds the runtime config from ajustes.json and src/constantes.js
 ├── productos.json          list key -> Coto product
 ├── package.json            npm scripts and dependencies
-├── vite.config.js          panel dev server: root panel/, 127.0.0.1, API plugin
+├── vite.config.js          panel dev server: root panel/, 127.0.0.1:5273, API plugin
 ├── vitest.config.js        Vitest setup for the panel front end (jsdom)
 ├── data/                   generated at runtime, git-ignored
 │   ├── ultimo-reporte.json     report of the last run
 │   ├── ultima-corrida.log      log of the last run (scripts/correr.sh or the panel)
+│   ├── panel.log               log of the panel server started by Cartly.app
 │   ├── lista.txt               list received on stdin by scripts/correr.sh
 │   ├── ofertas.json            reviewed offers (written by the panel)
 │   └── historial-coto.json     Coto order history (written by the panel)
@@ -70,6 +72,7 @@ Each list line ends up with one of these statuses in the report (also shown unde
 ├── ejemplos/lista.txt      sample list used by npm run probar
 ├── panel/                  local panel
 │   ├── index.html              page entry
+│   ├── public/icono.svg        app icon, also the panel's favicon
 │   ├── tsconfig.json           TypeScript config used by npm run tipos
 │   ├── api/                    panel API, mounted in Vite (plugin.js)
 │   │   ├── corridas.js             starts Sugerir, Llenar carrito and Iniciar sesión and streams the log
@@ -78,12 +81,20 @@ Each list line ends up with one of these statuses in the report (also shown unde
 │   │   ├── ocupado.js              blocks Sugerir and Llenar carrito while offers are being reviewed
 │   │   └── ...                     productos, ajustes, reporte, busqueda, plu, routing and HTTP helpers
 │   └── src/                    front end (React + TypeScript): paginas/, componentes/, hooks/, contexto/
-├── scripts/correr.sh       entry point for Shortcuts or manual runs
+├── scripts/                shell entry points
+│   ├── correr.sh               entry point for Shortcuts or manual runs
+│   ├── entorno.sh              PATH setup (nvm, Homebrew) shared by the scripts
+│   ├── crear-acceso-directo.sh builds Cartly.app and its icon
+│   ├── abrir-panel.sh          what Cartly.app runs
+│   └── servidor-panel.sh       what launchd runs to start the panel server
 ├── src/                    command line and core logic
 │   ├── index.js                orchestration
 │   ├── login.js                opens the shopping Chrome to sign in
+│   ├── abrirPanel.js           starts the panel server if needed and opens it (used by Cartly.app)
+│   ├── instalarServidor.js     registers the panel server with launchd
+│   ├── servidorPanel.js        panel URL and health check, launchd agent
 │   ├── ajustes.js              defaults, validation and reading/writing of ajustes.json
-│   ├── constantes.js           file paths, URLs and Chrome profile
+│   ├── constantes.js           file paths, URLs, Chrome profile, panel port and launchd label
 │   ├── lista.js                list parsing and quantities
 │   ├── productos.js            mapping, result picking, quantities and safe writes to productos.json
 │   ├── ofertas.js              Coto offers by category, labels and promo quantities
@@ -136,7 +147,7 @@ The quantity is **set**, not added: if you run the script twice, the cart ends u
 npm run panel
 ```
 
-Starts a local server that only listens on your Mac (`127.0.0.1`) and opens the panel, titled **Compras Coto**, in your browser. It has four tabs.
+Starts a local server that only listens on your Mac (`127.0.0.1`, port `5273`) and opens the panel, titled **Compras Coto**, in your browser. If the panel is already running (from `Cartly.app`, for example), it stops with `Port 5273 is already in use`: open `http://127.0.0.1:5273/` instead. It has four tabs.
 
 **Products** (`Productos`) lists `productos.json`.
 
@@ -159,6 +170,26 @@ Starts a local server that only listens on your Mac (`127.0.0.1`) and opens the 
 **Runs** (`Corridas`) launches **Sugerir** (dry run), **Llenar carrito** (fill cart, asks for confirmation first) and **Iniciar sesión** (sign in), one at a time, with a live log (**Cancelar** stops a running run) and the last report. From the report, **Revisar** (review) on a `NUEVO`, `NO ENCONTRADO` or `ERROR` line takes you to that product. The log is also written to `data/ultima-corrida.log`.
 
 To search Coto, the panel uses the shopping Chrome and opens it if it is closed. It never navigates your Coto tab (the cart tab, for example): if that tab cannot be used to search, it opens a tab of its own and reuses it. While Sugerir or Llenar carrito is running, products cannot be edited and offers cannot be reviewed or added to the list.
+
+### Desktop shortcut
+
+```sh
+npm run acceso-directo
+```
+
+Creates `Cartly.app` on your Desktop, with the Cartly icon (a cart with a tick). Double-click it, or drag it to the Dock, to open the panel without a terminal: if the panel server is not running it starts it in the background, waits for it and opens `http://127.0.0.1:5273/` in your default browser. Each double-click opens a new tab. The server keeps running after you close the tab, and its log goes to `data/panel.log`.
+
+To create it in another folder, pass it as an argument: `npm run acceso-directo -- ~/Applications`. If that folder already has a `Cartly.app` that is not this shortcut, the command stops without touching it.
+
+macOS stops whatever an app leaves running as soon as the app quits, so `Cartly.app` cannot start the server itself. Instead, `npm run acceso-directo` also registers a launchd agent, `~/Library/LaunchAgents/local.cartly.panel.plist`, that never starts on its own, and the app asks launchd to start it (`launchctl kickstart`). macOS may notify you that a background item was added; it shows up in **System Settings → General → Login Items & Extensions**.
+
+The app and the agent point to this clone: if you move it, or change Node versions with nvm, run `npm run acceso-directo` again. To stop the server: `launchctl kill TERM gui/$(id -u)/local.cartly.panel`. To remove everything:
+
+```sh
+launchctl bootout gui/$(id -u)/local.cartly.panel
+rm ~/Library/LaunchAgents/local.cartly.panel.plist
+rm -r ~/Desktop/Cartly.app
+```
 
 ### productos.json
 
@@ -226,6 +257,7 @@ If you would rather have the script read Reminders itself, step 3 without input 
 | `npm run probar` | Same as `sugerir`, but with `ejemplos/lista.txt` |
 | `npm run login` | Opens the shopping Chrome to sign in |
 | `npm run panel` | Opens the configuration panel in the browser |
+| `npm run acceso-directo` | Creates `Cartly.app` on the Desktop and registers the panel server with launchd |
 | `npm run tipos` | Type-checks the panel front end (`tsc -p panel`) |
 | `npm test` | Tests for everything that does not depend on the browser (Node and the panel front end) |
 | `node src/index.js --archivo lista.txt` | Uses a list from a file |
@@ -265,6 +297,7 @@ npm run tipos
 - If the Coto session expired, you get a notification and the script waits 5 minutes (`esperaLoginMinutos`) for you to sign in in that window.
 - It never confirms the purchase: the last click is yours.
 - The panel has no authentication. It only listens on `127.0.0.1` and rejects write requests that do not come from the panel itself as JSON.
+- When `Cartly.app` starts the panel, the panel's runs are started by launchd instead of Terminal, so the first run that reads Reminders may ask for permission again.
 
 ## License
 
